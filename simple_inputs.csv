@@ -1,0 +1,19 @@
+name,guggenheim,skeptical,units,meaning,source
+ldl_baseline_mg_dl,103,103,mg/dL,Average LDL-C of PREVAIL patients at the start,"Sponsor deck, via the memo (version 2 inputs)"
+mg_dl_per_mmol_l,38.67,38.67,mg/dL per mmol/L,Unit conversion for LDL-C,Standard conversion
+ldl_lowering_percent,36.5,24.6,%,"LDL-C lowering against placebo, averaged over the months that count (from month 6 on)","Guggenheim May and Sep 2026 (36.5%, held for the whole trial). Skeptical: BROADWAY (NEJM 2025) as measured, falling to 24% by one year, averaged from month 6"
+statin_risk_ratio_per_mmol,0.78,0.78,ratio,Risk of major heart events per 1 mmol/L lower LDL-C in the statin trials,"CTT Collaboration 2010: about 22% fewer events per mmol/L. Averaged over PREVAIL's follow-up, version 2's year-by-year model gives the same"
+benefit_vs_statin_trials,1.0,0.70,multiplier,"Benefit per unit of LDL-C lowering, relative to the statin trials","1.0: Guggenheim Sep 2026 and management Nov-Dec 2026. 0.70: average of five newer add-on drugs in their outcome trials (version 2)"
+benefit_spread_sd,0.25,0.25,multiplier,Uncertainty in that benefit (standard deviation of the bell curve),"Version 2: spread of those five trials, widened"
+chance_drug_does_nothing,0.10,0.10,probability,Chance the drug gives no benefit at all,"Version 2 judgment, from ACCELERATE (a similar drug with no benefit)"
+share_of_benefit_at_interim,0.904,0.904,fraction,Share of the full effect seen at the interim because the first 6 months give no benefit,"Version 2's model with no benefit for 6 months (Guggenheim May 2026; management Dec 2026)"
+final_effect_vs_interim,1.10,1.10,ratio,"Effect at the final analysis relative to the interim (more follow-up is past month 6)",Version 2's model
+mace3_gap_low,0.01,0.01,hazard ratio,MACE-3 hazard ratio is lower than MACE-4's by at least this,"Your working rule; Guggenheim Sep 2026; management Nov 2026"
+mace3_gap_high,0.07,0.07,hazard ratio,"... and by at most this (any value in between equally likely)",Same
+events_mace4_interim,1200,1200,events,MACE-4 events at the interim analysis,"Management Dec 2026 (about 1,000 planned plus 20%); your meeting notes"
+events_mace3_interim,640,640,events,MACE-3 events at the interim analysis (MACE-3 is a subset of MACE-4),Version 2's model (about 53% of MACE-4 events)
+events_mace4_final,1530,1530,events,MACE-4 events at the final analysis,"Management Dec 2026 (25-30% more than the interim)"
+correlation_mace3_mace4,0.71,0.71,correlation,How closely the MACE-3 and MACE-4 results move together (they share events),"Version 2, from simulated patients; the shared-events formula gives 0.73"
+p_interim_mace4,0.01,0.01,p-value (two-sided),Threshold for MACE-4 at the interim,"Management, repeatedly"
+p_interim_mace3,0.025,0.025,p-value (two-sided),Threshold for MACE-3 at the interim,"Your meeting notes ('per the company'); not public"
+z_needed_mace4_final,1.971,1.971,Z,"Z that MACE-4 needs at the final so that a drug that does nothing wins only 2.5% of the time overall (0.05 two-sided)",Calculated in Part 9 of the notebook
