@@ -123,8 +123,44 @@ def to_pdf(items):
         browser.close()
 
 
+def combine_steps():
+    """Join the step reports into one HTML file and one PDF file (fonts and styles kept once)."""
+    steps = [(stem, kind) for stem, kind in REPORTS if stem.startswith("step") and (VDIR / "reports" / f"{stem}_{VERSION}.html").exists()]
+    if not steps:
+        return
+    parts, index = [], []
+    for stem, kind in steps:
+        html = (VDIR / "reports" / f"{stem}_{VERSION}.html").read_text(encoding="utf-8")
+        body = re.search(r"<body>(.*)</body>", html, re.S).group(1)
+        body = re.sub(r'<div class="footer">.*?</div>', "", body, flags=re.S)  # one footer at the end
+        title = re.search(r"<h1>(.*?)</h1>", body, re.S).group(1)
+        anchor = f"report-{stem}"
+        body = body.replace('<div class="cover">', f'<div class="cover" id="{anchor}">', 1)
+        body = re.sub(r'(href|id)="#?([^"]+)"', lambda m: f'{m.group(1)}="{"#" if m.group(1) == "href" else ""}{stem}-{m.group(2)}"'
+                      if not m.group(2).startswith("report-") else m.group(0), body)  # keep anchors unique across steps
+        parts.append(body)
+        index.append(f'<li><a href="#{anchor}">{title}</a></li>')
+    first = (VDIR / "reports" / f"{steps[0][0]}_{VERSION}.html").read_text(encoding="utf-8")
+    head = re.search(r"<head>(.*)</head>", first, re.S).group(1)
+    head = re.sub(r"<title>.*?</title>", f"<title>PREVAIL forecast in {len(steps)} steps ({VERSION})</title>", head, flags=re.S)
+    cover = (f'<div class="cover"><p class="kind">All steps</p><h1>PREVAIL forecast in {len(steps)} steps</h1><div class="bar"></div>'
+             f'<div class="meta">Version {VERSION}<br>Date: {DATE}<br>Frozen before any PREVAIL outcome data were public.</div></div>'
+             f'<div class="toc"><h2>Contents</h2><ol>{"".join(index)}</ol></div>')
+    out = VDIR / "reports" / f"PREVAIL_steps_{steps[0][0][4:6]}-{steps[-1][0][4:6]}_{VERSION}.html"
+    out.write_text(f"<!DOCTYPE html><html><head>{head}</head><body>{cover}{''.join(parts)}"
+                   f'<div class="footer">PREVAIL · all steps · version {VERSION} · {DATE}</div></body></html>', encoding="utf-8")
+    print("wrote", out)
+    import pypdfium2 as pdfium  # join the step PDFs
+    pdf = pdfium.PdfDocument.new()
+    for stem, _ in steps:
+        pdf.import_pages(pdfium.PdfDocument(str(VDIR / "reports" / f"{stem}_{VERSION}.pdf")))
+    pdf.save(str(out.with_suffix(".pdf")))
+    print("wrote", out.with_suffix(".pdf"))
+
+
 if __name__ == "__main__":
     built = [build(stem, kind) for stem, kind in REPORTS if (VDIR / f"{stem}.ipynb").exists()]
     for h, _ in built:
         print("wrote", h)
     to_pdf(built)
+    combine_steps()

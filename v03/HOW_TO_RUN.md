@@ -11,6 +11,7 @@
 | `requirements.txt` | The five Python packages the notebooks need |
 | `fonts/` | Roboto Condensed (regular, bold, italic) and its licence; charts fall back to Arial if missing |
 | `sources/` | Cropped screenshots of the source pages that the notebooks show next to their numbers |
+| `reports/*.html` | The no-code reports as web pages: one per step, all steps in one file (`PREVAIL_steps_00-15_v03.html`), the appendix, the preview and the scenario report. Open them in any browser |
 | `HOW_TO_RUN.md` | This file |
 
 The `.py` files are the notebooks in jupytext "percent" format: plain Python with `# %%` cell markers. The `.ipynb`

@@ -45,9 +45,9 @@ modelled) and source, and the step that made it (57 rows). `outputs/stepNN.json`
 | `PREVAIL_preview.py`, `.ipynb` | Standalone preview, 20 pages (code copied from the steps) |
 | `PREVAIL_scenario_A.py`, `.ipynb` | Scenario report on the 3 December broker case, 12 pages |
 | `reports/stepNN_*_v03.pdf` / `.html` | One short report per step (4-9 pages each) |
-| `reports/PREVAIL_steps_00-15_v03.pdf` | All 16 step reports in one file (94 pages) |
+| `reports/PREVAIL_steps_00-15_v03.pdf`, `.html` | All 16 step reports in one file (94 pages; the HTML has a linked contents list) |
 | `reports/PREVAIL_appendix_v03.pdf`, `PREVAIL_preview_v03.pdf`, `PREVAIL_scenario_A_v03.pdf` | The other reports |
-| `PREVAIL_v03_run_kit.zip` | Tested run kit: notebooks, .py files, requirements.txt, fonts/, sources/, HOW_TO_RUN.md |
+| `PREVAIL_v03_run_kit.zip` | Tested run kit: notebooks, .py files, requirements.txt, fonts/, sources/, HOW_TO_RUN.md, and every report as HTML |
 | `outputs/` | Input ledger, step files, frozen forecast, key tables |
 | `figures_*/` | Every chart as PNG (300 dpi) and PDF |
 
