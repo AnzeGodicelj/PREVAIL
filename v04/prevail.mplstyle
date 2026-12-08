@@ -1,0 +1,15 @@
+# One chart style for every PREVAIL notebook (read with plt.style.use("prevail.mplstyle")).
+font.family: Roboto Condensed, DejaVu Sans
+font.size: 9
+figure.figsize: 6.5, 3.7
+figure.dpi: 110
+axes.edgecolor: 000000
+axes.labelcolor: 000000
+axes.spines.top: False
+axes.spines.right: False
+axes.grid: True
+grid.color: DDDEDF
+grid.linewidth: 0.6
+xtick.color: 000000
+ytick.color: 000000
+legend.frameon: False
