@@ -68,7 +68,7 @@ def add_inbrief(nb):
     for cell in nb.cells:
         if cell.cell_type != "markdown":
             continue
-        m = re.match(r"## (Section|Step) ([A-Z]?\d+)\.([^\n]*)\n?", cell.source)
+        m = re.match(r"## (Section|Step) ([A-Z]?\d+[a-z]?)\.([^\n]*)\n?", cell.source)
         if not m:
             continue
         word, sec = m.group(1), m.group(2)

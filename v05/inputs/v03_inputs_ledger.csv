@@ -1,0 +1,58 @@
+step,name,value,unit,status,source
+01,final_over_interim_events,"[1.25, 1.3]",ratio,company statement,transcript 30 Nov 2026 (25-30% more events)
+01,interim_cutoff_window,"[""2026-11-01"", ""2026-12-31""]",date,company statement (4Q 2026),press release 4 Nov 2026
+01,interim_events_window,"[1064.632098, 1362.153271]",MACE-4 events,modelled,Step 01
+01,lambda1_per_100py,4.5,"MACE-4 events per 100 patient-years, year 1, both arms pooled",company statement (read off a chart),"investor presentation 4 Nov 2026, slide 26"
+01,lambda2_range_per_100py,"[3.0, 4.2]",MACE-4 events per 100 patient-years after year 1,assumed,press release 7 May 2026 ('lower than expected')
+01,median_followup_1dec2026,3.672827,years,modelled,Step 01
+02,logrank_variance_ratio,0.999938,simulated variance / (D / 4),modelled (simulation),Step 02
+02,z_shortcut,"""z = -ln(HR) x sqrt(D) / 2 + Normal noise""",formula,"standard result, checked by simulation",Step 02
+03,added_events_high,0.382084,share of the narrower MACE-4 count,modelled from FOURIER placebo counts,"FOURIER NEJM 2017, Table 2"
+03,added_events_low,0.224009,share of the narrower MACE-4 count,modelled from FOURIER placebo counts,"FOURIER NEJM 2017, Table 2"
+04,apob_over_ldl_obicetrapib,0.571463,apoB fall / LDL-C fall,observed,"BROADWAY NEJM 2025, Table 2"
+04,baseline_ldl_mmol,2.663563,mmol/L,company statement,"investor presentation 4 Nov 2026, slide 25 (103 mg/dL)"
+04,ldl_fall_later_pct,"[24.0, 30.2]",% placebo-adjusted after year 1,assumed from BROADWAY days 270-365,"BROADWAY NEJM 2025, Table 2"
+04,ldl_fall_year1_pct,31.52274,"% placebo-adjusted, time-averaged over year 1",observed,"BROADWAY NEJM 2025, Table 2"
+04,ldl_loss_per_year,"[0.0, 0.04]",share of the effect lost each later year,assumed,Step 04
+05,apob_over_ldl_evolocumab,0.8,apoB fall / LDL-C fall,observed,"VESALIUS-CV NEJM 2026, p.120"
+05,ference_apob_ratio,"[1.086098, 0.206532]","per-apoB benefit, discordant / LDL-C variants (estimate, SE)",observed (genetic),"Ference JAMA 2017, Figure 4"
+05,lipid_worth,"[0.775831, 0.147532]","mean and SD, cut at 0 and 1",assumed formula on observed inputs,Step 05
+05,nonhdl_over_ldl_mgdl,"[1.150307, 1.222364]","non-HDL-C fall / LDL-C fall in mg/dL, days 84 and 365",observed,BROADWAY Table 2; Investor Day slide 93
+05,worth_apob_reading,0.714328,worth relative to the reference drugs,observed ratio of ratios,Step 05
+06,ctt_rr_coronary_revascularization,"[0.88, 0.75, 0.72, 0.64, 0.7, 0.73]","rate ratio per mmol/L, years 0-1, 1-2, 2-3, 3-4, 4-5, 5+",observed,"CTT 2010 web appendix, Webfigure 1"
+06,ctt_rr_major_coronary_event,"[0.84, 0.78, 0.67, 0.71, 0.79, 0.71]","rate ratio per mmol/L, years 0-1, 1-2, 2-3, 3-4, 4-5, 5+",observed,"CTT 2010 web appendix, Webfigure 1"
+06,ctt_rr_major_vascular_event,"[0.88, 0.77, 0.73, 0.72, 0.77, 0.76]","rate ratio per mmol/L, years 0-1, 1-2, 2-3, 3-4, 4-5, 5+",observed,"CTT 2010 web appendix, Webfigure 1"
+06,ctt_rr_stroke,"[0.96, 0.77, 0.83, 0.79, 0.87, 0.82]","rate ratio per mmol/L, years 0-1, 1-2, 2-3, 3-4, 4-5, 5+",observed,"CTT 2010 web appendix, Webfigure 1"
+07,cetp_other_predicted_hr,"{""ILLUMINATE"": 0.9417, ""dal-OUTCOMES"": 1.0}",hazard ratio,modelled (observed 1.25 and 1.04),ILLUMINATE 2007; dal-OUTCOMES 2012
+07,k,"[0.590587, 0.195097]",mean and SD of the delivered share (cut at 0),computed from five trials; SD assumed,Step 07
+07,k_by_trial,"{""IMPROVE-IT"": 0.7003, ""FOURIER"": 0.6124, ""ODYSSEY OUTCOMES"": 0.5783, ""CLEAR Outcomes"": 1.007, ""VESALIUS-CV"": 0.5068}",delivered share,modelled from observed HRs,"IMPROVE-IT, FOURIER, ODYSSEY, CLEAR, VESALIUS-CV"
+07,k_standard_error,0.072899,standard error of the mean,modelled,Step 07
+07,reveal_predicted_hr,0.936796,hazard ratio,modelled (check: observed 0.93),REVEAL NEJM 2017
+08,broadway_baseline_ldl_mmol,2.539436,mmol/L,observed,"BROADWAY NEJM 2025, Table 1"
+08,broadway_log_hr,-0.235722,"log hazard ratio, MACE-4, 1 year",observed (exploratory),"BROADWAY NEJM 2025, p.59"
+08,broadway_log_hr_se,0.192844,standard error,observed,"BROADWAY NEJM 2025, p.59"
+09,mace3_hr_gap_mean,0.029667,HR4 - HR3,observed,Step 09
+09,mace3_log_ratio,"[1.227961, 0.164763]","ln HR3 / ln HR4, mean and SD",observed in five trials; SD as spread,"six outcome trials, Step 09"
+09,mace3_log_ratio_pooled,1.308879,pooled over six trials,observed,Step 09
+10,corr_baseline_ldl_vs_rate,-0.26297,correlation across trials,observed,Step 10 table
+10,mace3_share_range_trials,"[0.488423, 0.71521]",MACE-3 events / MACE-4 events,observed,Step 10 table
+11,final_two_sided_p,0.048702,p-value,modelled (2.5% one-sided overall),Step 11
+11,hr_needed_mace3_interim,0.844928,observed HR (690 events),"modelled (O'Brien-Fleming-type bar, assumed)",Step 11
+11,hr_needed_mace4_interim,0.861814,"observed HR (1,200 events)",modelled from the company's p < 0.01,transcript 30 Nov 2026
+12,mace3_share_of_mace4,"[0.5, 0.65]",share,assumed from Step 10,Step 12
+12,p_mace3_cross_interim,0.216936,probability,modelled,Step 12
+12,p_mace4_cross_interim,0.16007,probability,modelled,Step 12
+12,p_no_benefit,0.1,probability,assumed,Step 12
+12,p_stop_interim,0.118554,probability,modelled,Step 12
+12,p_win_at_final_if_continued,0.310867,probability,modelled,Step 12
+12,p_win_by_full_analysis,0.392567,probability,modelled,Step 12
+12,stroke_share_of_mace3,0.318152,share,observed (REVEAL placebo),"REVEAL NEJM 2017, Figure 2"
+12,true_hr4_interim_median_drug_works,0.91975,hazard ratio,modelled,Step 12
+13,observed_hr4_if_stopped_median,0.832679,hazard ratio,modelled,Step 13
+13,p_continue_dal_rule,0.504067,probability,modelled,Step 13
+13,p_futility_stop_dal_rule,0.377379,probability (conditional on a dal-OUTCOMES-type rule),modelled,dal-OUTCOMES appendix p.3; Step 13
+13,p_win_after_continue_dal_rule,0.534805,probability,modelled,Step 13
+14,stop_range_single_changes,"[5.105709, 35.521147]",percent,modelled,Step 14
+14,win_range_single_changes,"[28.358396, 73.643265]",percent,modelled,Step 14
+15,frozen_p_stop_interim,0.1186,probability,"modelled, frozen 8 Dec 2026",outputs/results_main.json
+15,frozen_p_win_by_full_analysis,0.3926,probability,"modelled, frozen 8 Dec 2026",outputs/results_main.json

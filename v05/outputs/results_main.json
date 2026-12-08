@@ -1,0 +1,36 @@
+{
+  "version": "v05",
+  "frozen_on": "2026-12-08",
+  "n_worlds": 200000,
+  "seed": 20261208,
+  "main_forecast": "case A (17 numbers of 3 Dec 2026; user decision 8 Dec 2026)",
+  "p_stop_interim": 0.688525,
+  "p_mace4_cross_interim": 0.74242,
+  "p_mace3_cross_interim": 0.75079,
+  "p_win_by_full_analysis": 0.871555,
+  "p_win_at_final_if_continued": 0.587623,
+  "true_hr4_interim_works_pct_10_50_90": [
+    0.745226,
+    0.800124,
+    0.859424
+  ],
+  "observed_hr4_if_stopped_pct_10_50_90": [
+    0.713332,
+    0.781538,
+    0.83804
+  ],
+  "hr_needed_at_interim_50_80": [
+    0.8512,
+    0.8081
+  ],
+  "if_dal_outcomes_type_futility_rule": {
+    "p_futility_stop": 0.10251,
+    "p_continue": 0.208965,
+    "p_win_at_final_if_continued": 0.86292
+  },
+  "measured_alternative_v03": {
+    "p_stop_interim": 0.1186,
+    "p_win_by_full_analysis": 0.3926,
+    "p_win_at_final_if_continued": 0.3109
+  }
+}

@@ -1,0 +1,77 @@
+step,name,value,unit,status,source,alternative
+00,as_of,"""2026-12-08""",date,setting,Step 00,"""2026-12-08"""
+00,n_worlds,200000,simulated worlds,setting,Step 00,200000
+00,seed,20261208,integer,setting,Step 00,20261208
+00,toy_seed,7,integer,setting,Step 00,7
+00,version,"""v05""",label,setting,Step 00,"""v03"""
+01,d3_interim,640,MACE-3 events at the interim,assumed (3 Dec model); BROADWAY 55% as a check,"3 Dec model; investor presentation 4 Nov 2026, slide 21","""50-65% of MACE-4"""
+01,d4_final,1530,MACE-4 events at the final,company statement (25-30% more events),transcript 30 Nov 2026,"""1.25-1.30 times the interim"""
+01,d4_interim,1200,MACE-4 events at the interim,company statement (moderator's arithmetic; company: more than 950),transcript 30 Nov 2026,"""median 1210 (95% 1087-1337)"""
+01,enrolment_months,"[""2022-03"", ""2024-04""]",first and last month,company statement,press release 7 May 2026,"""same"""
+01,interim_window_events,"[1065, 1362]","MACE-4 events, 1 Nov-31 Dec 2026",modelled,Step 01,"""same"""
+01,lambda1_per_py,0.045,"MACE-4 events per patient-year, year 1, both arms",company statement (read off a chart),"investor presentation 4 Nov 2026, slide 26","""same"""
+01,lambda2_per_py,"[0.03, 0.036, 0.042]","MACE-4 events per patient-year after year 1: low, middle, high",assumed,press release 7 May 2026 ('lower than expected'),"""3.0-4.2 per 100 PY, drawn"""
+01,n_patients,9541,patients randomized,company statement,"investor presentation 4 Nov 2026, slide 25",9541
+01,other_exit_per_py,0.02,share leaving the trial each year for other reasons,assumed,Step 01,"""same"""
+02,logrank_variance_ratio,0.999938,simulated variance / (D / 4),modelled (simulation),Step 02,"""same"""
+02,z_shortcut,"""z = -ln(HR) x sqrt(D) / 2 + Normal noise""",formula,"standard result, checked by simulation",Step 02,"""same"""
+03,added_events_elective,"[0.224, 0.3821]",share of the narrower MACE-4 count,modelled from FOURIER placebo counts,"FOURIER NEJM 2017, Table 2","""same"""
+03,event_types,"[""CHD death"", ""non-fatal MI"", ""ischaemic stroke"", ""urgent coronary revascularization"", ""other coronary revascularization""]","names, in table order",assumed,3 Dec model,"""hard events (coronary 68%, stroke 32%) and revascularization"""
+03,mix_later,"[0.128, 0.268, 0.14, 0.299, 0.165]","share of MACE-4 events after year 1, by type",assumed,3 Dec model,"""hard share 50-65%, drawn"""
+03,mix_year1,"[0.102, 0.251, 0.111, 0.317, 0.219]","share of MACE-4 events in year 1, by type",assumed,3 Dec model,"""hard share 50-65%, drawn"""
+04,baseline_ldl_mgdl,103,mg/dL,company statement,"investor presentation 4 Nov 2026, slide 25",103
+04,broadway_on_treatment_ldl_fall_pct,"{""84"": 37.0, ""365"": 35.0}",% placebo-adjusted by day,company statement,"BROADWAY topline 10 Dec 2024, slide 9","""not used"""
+04,broadway_stopped_drug_year1,0.1109,share of obicetrapib patients,company statement,"BROADWAY topline 10 Dec 2024, slide 6","""not used"""
+04,ldl_fall_mmol,0.9722,mmol/L,"case A, computed",Step 04,"""0.84 mmol/L in year 1, then 0.64-0.80"""
+04,ldl_fall_pct_by_half_year,"[36.5, 36.5, 36.5, 36.5, 36.5, 36.5, 36.5, 36.5, 36.5, 36.5, 36.5, 36.5, 36.5, 36.5]","% placebo-adjusted, half-years 1-14",secondary; company statement,"a broker note of 18 May 2026; investor presentation 4 Nov 2026, slide 3","""31.5% in year 1, then 24.0-30.2% losing 0-4% a year"""
+04,ldl_fall_pct_by_half_year_bw_fade,"[30.9, 29.2, 24.0, 24.0, 24.0, 24.0, 24.0, 24.0, 24.0, 24.0, 24.0, 24.0, 24.0, 24.0]","% placebo-adjusted, half-years 1-14","observed (BROADWAY Table 2, everyone randomized)","3 Dec model from BROADWAY NEJM 2025, Table 2","""used in step 14 only"""
+04,mgdl_per_mmol,38.67,mg/dL per mmol/L,unit conversion,standard,38.67
+05,apob_over_ldl_obicetrapib,0.5715,"apoB fall / LDL-C fall, percent",observed,"BROADWAY NEJM 2025, Table 2","""same"""
+05,lipid_worth,"[1.0, 0.0]",mean and SD of the multiplier on the LDL-C fall,assumed,working assumption of 3 Dec 2026,"[0.775831, 0.147532]"
+05,nonhdl_over_ldl_mgdl,"[1.1503, 1.1039, 1.2224]","non-HDL-C fall / LDL-C fall, mg/dL, days 84, 180, 365",observed,"BROADWAY NEJM 2025, Table 2; topline slide 5","""same"""
+05,worth_apob_reading,0.7143,worth if apoB carries the benefit,observed ratio of ratios,BROADWAY; VESALIUS-CV,"""same"""
+06,half_year_period,"[""year 1"", ""year 1"", ""year 2"", ""year 2"", ""year 3 on"", ""year 3 on"", ""year 3 on"", ""year 3 on"", ""year 3 on"", ""year 3 on"", ""year 3 on"", ""year 3 on"", ""year 3 on"", ""year 3 on""]",period of each half-year 1-14,assumed,3 Dec model,"""follow-up years 0-1 to 5+"""
+06,hr4_interim_at_k1,0.8005,"true MACE-4 HR at the interim, k = 1",modelled,Step 06,"""not used"""
+06,no_benefit_half_years,[1],half-years with no benefit,secondary; company statement,broker notes 18 May and 13 Sep 2026; Investor Day slide 89,"""benefit from day 0"""
+06,rr_by_type,"{""rr_year1"": [0.868, 0.826, 0.96, 0.847, 0.932], ""rr_year2"": [0.818, 0.761, 0.77, 0.688, 0.854], ""rr_year3on"": [0.758, 0.686, 0.83, 0.617, 0.815]}","rate ratio per mmol/L, types in step 03 order","secondary (years 1-2 = CTT web appendix); assumed (split, year 3 on)",a broker note of 8 Sep 2026; 3 Dec model,"""CTT web appendix values for years 0-1 to 5+"""
+06,share_final_by_half_year,"[0.1413, 0.13, 0.0962, 0.0935, 0.0891, 0.0866, 0.0842, 0.0819, 0.0781, 0.0592, 0.0354, 0.0178, 0.006, 0.0007]",share of final MACE-4 events,assumed,3 Dec model,"""v03 accrual model by follow-up year"""
+06,share_interim_by_half_year,"[0.1802, 0.1658, 0.1227, 0.1192, 0.1136, 0.1103, 0.0902, 0.0558, 0.0295, 0.0114, 0.0013, 0.0, 0.0, 0.0]",share of interim MACE-4 events,assumed (checked against step 01),3 Dec model,"""v03 accrual model by follow-up year"""
+07,broadway_baseline_ldl_mgdl,98.4,mg/dL,observed,"BROADWAY NEJM 2025, Table 1","""same"""
+07,broadway_log_hr,"[-0.235722, 0.192844]","log HR and its SE, MACE-4, 1 year",observed (exploratory),BROADWAY NEJM 2025; investor presentation slide 20,"[-0.235722, 0.192844]"
+07,k,"[1.0, 0.25]","mean and SD of the delivered share of the CTT log benefit (Normal, cut at 0)",assumed,working assumption of 3 Dec 2026; spread from the 3 Dec model,"[0.590587, 0.195097]"
+07,k_broadway_implied,"[3.76, -2.269, 9.788]",k and 95% CI from BROADWAY's MACE-4 HR,modelled from an observed (exploratory) HR,BROADWAY NEJM 2025; Step 07,"""not computed"""
+07,k_reveal_nonhdl,0.664,"k from REVEAL (non-HDL-C, CTT summary)",modelled from observed values,REVEAL NEJM 2017; CTT 2010,"""REVEAL predicted HR 0.94 at k = 0.59"""
+08,broadway_weight_check,"{""p_works"": 0.9267, ""k_mean"": 1.0177}",after weighting case A's worlds,modelled (check),Step 08,"""p_works 0.922, k_mean 0.61"""
+08,p_no_benefit,0.1,share of worlds where obicetrapib does nothing for MACE,assumed,ACCELERATE NEJM 2017; CETP class record,0.1
+08,use_broadway_weight,false,true or false,assumed,3 Dec model did not use it,true
+09,mace3_gap,"[0.01, 0.07]","MACE-4 HR minus MACE-3 HR, drawn evenly",secondary; assumed,working rule of 2 Dec 2026; a broker note of 8 Sep 2026,"[1.227961, 0.164763]"
+09,mace3_gap_six_trials,"[0.0, 0.0297, 0.06]","min, mean, max of the observed gap",observed,six outcome trials (Step 09 table),"""same"""
+09,mace3_hr_floor,0.3,lowest MACE-3 HR allowed,assumed,3 Dec model,"""not needed"""
+09,mace3_log_ratio_alt,"[1.227961, 0.164763]","ln HR3 / ln HR4, mean and SD (for step 14)",observed in five trials,v03 step 09,"""used by the alternative"""
+10,corr_mace4_mace3,0.71,correlation of the two interim Z values,modelled,3 Dec model; Step 10 simulation,"""sqrt(D3 / D4)"""
+10,hr_needed,"{""mace4_interim"": 0.8618, ""mace3_interim"": 0.8376, ""mace4_final"": 0.9041}",observed HR needed to cross,modelled,Step 10,"""0.862 / 0.845 / about 0.905"""
+10,z3_interim_bar,2.241403,z (p < 0.025 two-sided),meeting notes; company statement (lower than MACE-4's),user's notes 2 Dec 2026; Goldman Sachs conference 9 Jun 2026,"""O'Brien-Fleming-type: 1.96 / sqrt(t)"""
+10,z4_interim_bar,2.575829,z (p < 0.01 two-sided),company statement; sidedness assumed,transcript 30 Nov 2026,"""same"""
+10,z_final_bar,1.971192,z at the final (2.5% one-sided overall),modelled,Step 10,"""same rule"""
+11,observed_hr4_if_stopped_pct,"[0.713332, 0.781538, 0.83804]","10th, 50th, 90th percentile",modelled,Step 11,"[0.7906, 0.8327, 0.8571]"
+11,p_mace3_cross_interim,0.75079,probability,modelled,Step 11,0.2169
+11,p_mace4_cross_interim,0.74242,probability,modelled,Step 11,0.1601
+11,p_stop_interim,0.688525,probability,modelled,Step 11,0.1186
+11,p_win_at_final_if_continued,0.587623,probability,modelled,Step 11,0.3109
+11,p_win_by_full_analysis,0.871555,probability,modelled,Step 11,0.3926
+11,true_hr3_interim_works_median,0.760349,hazard ratio,modelled,Step 11,0.904
+11,true_hr4_interim_works_pct,"[0.745226, 0.800124, 0.859424]","10th, 50th, 90th percentile",modelled,Step 11,"""0.879, 0.920, 0.955"""
+12,events_needed_hr080,"[655, 1101]",MACE-4 events for a 50% / 80% stop chance at true HR 0.80,modelled,Step 12,"""not computed"""
+12,events_needed_hr085,"[1182, 1980]",MACE-4 events for a 50% / 80% stop chance at true HR 0.85,modelled,Step 12,"""not computed"""
+12,hr_needed_at_interim,"[0.8512, 0.8081]","true MACE-4 HR for a 50% / 80% stop chance with 1,200 events",modelled,Step 12,"""0.853 / 0.813 (v03 bars)"""
+12,p_stop_exact_average,0.687125,probability,modelled (check of step 11),Step 12,"""not computed"""
+12,share_worlds_hr_needed,"[0.77956, 0.51379]",share of worlds at or below each HR,modelled,Step 12,"""1.8% at or below 0.853"""
+13,median_true_hr4_after_continue,0.839369,hazard ratio (drug works),modelled,Step 13,"""not computed"""
+13,p_continue_dal_rule,0.208965,probability,modelled,Step 13,0.5041
+13,p_futility_stop_dal_rule,0.10251,probability (if a dal-OUTCOMES-type rule applies),modelled,dal-OUTCOMES appendix p.3; Step 13,0.3774
+13,p_no_benefit_after_continue,0.320957,share of worlds that continue,modelled,Step 13,"""0.089"""
+13,p_win_after_continue_dal_rule,0.86292,probability,modelled,Step 13,0.5348
+14,one_at_a_time_stop_pct,"{""None: case A"": 68.85, ""LDL-C fades as in BROADWAY (30.9%, 29.2%, then 24.0%)"": 38.72, ""Benefit per mmol/L as add-on drugs delivered (k 0.59 \u00b1 0.20)"": 30.73, ""Lipid worth centred on apoB (0.78 \u00b1 0.15)"": 48.53, ""MACE-3 from the six-trial log ratio (1.23 \u00b1 0.16)"": 67.38, ""BROADWAY's MACE result used as a weight"": 72.28, ""LDL-C fade and k 0.59 together"": 12.26, ""Effect built as in v03 (CTT by year, benefit from day 0)"": 73.91, ""Event counts drawn as in v03 (median 1,210)"": 70.05, ""MACE-3 bar and correlation as in v03"": 69.31, ""All of them: the measured alternative (v03)"": 11.86}",stop chance (%) with one change from case A,modelled,Step 14; v03 for three rows,"""not applicable"""
+14,one_at_a_time_win_pct,"{""None: case A"": 87.16, ""LDL-C fades as in BROADWAY (30.9%, 29.2%, then 24.0%)"": 75.45, ""Benefit per mmol/L as add-on drugs delivered (k 0.59 \u00b1 0.20)"": 66.8, ""Lipid worth centred on apoB (0.78 \u00b1 0.15)"": 79.05, ""MACE-3 from the six-trial log ratio (1.23 \u00b1 0.16)"": 87.15, ""BROADWAY's MACE result used as a weight"": 90.1, ""LDL-C fade and k 0.59 together"": 43.19, ""Effect built as in v03 (CTT by year, benefit from day 0)"": 87.69, ""Event counts drawn as in v03 (median 1,210)"": 87.19, ""MACE-3 bar and correlation as in v03"": 87.16, ""All of them: the measured alternative (v03)"": 39.26}",win chance (%) with one change from case A,modelled,Step 14; v03 for three rows,"""not applicable"""
+15,frozen_p_stop_interim,0.6885,probability,"modelled, frozen 8 Dec 2026",Step 15,0.1186
+15,frozen_p_win_by_full_analysis,0.8716,probability,"modelled, frozen 8 Dec 2026",Step 15,0.3926
