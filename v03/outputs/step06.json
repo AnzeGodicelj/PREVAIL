@@ -1,0 +1,62 @@
+[
+  {
+    "step": "06",
+    "name": "ctt_rr_major_coronary_event",
+    "value": [
+      0.84,
+      0.78,
+      0.67,
+      0.71,
+      0.79,
+      0.71
+    ],
+    "unit": "rate ratio per mmol/L, years 0-1, 1-2, 2-3, 3-4, 4-5, 5+",
+    "status": "observed",
+    "source": "CTT 2010 web appendix, Webfigure 1"
+  },
+  {
+    "step": "06",
+    "name": "ctt_rr_coronary_revascularization",
+    "value": [
+      0.88,
+      0.75,
+      0.72,
+      0.64,
+      0.7,
+      0.73
+    ],
+    "unit": "rate ratio per mmol/L, years 0-1, 1-2, 2-3, 3-4, 4-5, 5+",
+    "status": "observed",
+    "source": "CTT 2010 web appendix, Webfigure 1"
+  },
+  {
+    "step": "06",
+    "name": "ctt_rr_stroke",
+    "value": [
+      0.96,
+      0.77,
+      0.83,
+      0.79,
+      0.87,
+      0.82
+    ],
+    "unit": "rate ratio per mmol/L, years 0-1, 1-2, 2-3, 3-4, 4-5, 5+",
+    "status": "observed",
+    "source": "CTT 2010 web appendix, Webfigure 1"
+  },
+  {
+    "step": "06",
+    "name": "ctt_rr_major_vascular_event",
+    "value": [
+      0.88,
+      0.77,
+      0.73,
+      0.72,
+      0.77,
+      0.76
+    ],
+    "unit": "rate ratio per mmol/L, years 0-1, 1-2, 2-3, 3-4, 4-5, 5+",
+    "status": "observed",
+    "source": "CTT 2010 web appendix, Webfigure 1"
+  }
+]

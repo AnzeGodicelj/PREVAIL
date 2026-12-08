@@ -20,8 +20,9 @@ VDIR = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path("v01").resolve
 VERSION = VDIR.name
 DATE = "8 December 2026"
 CHROME = "/usr/bin/google-chrome"
-REPORTS = [("PREVAIL_main", "Main report"), ("PREVAIL_appendix", "Appendix"), ("PREVAIL_preview", "Short preview"),
-           ("PREVAIL_scenario_A", "Scenario report")]
+REPORTS = ([(f.stem, f"Step {f.stem[4:6]}") for f in sorted(VDIR.glob("step[0-9][0-9]_*.ipynb"))]
+           + [("PREVAIL_main", "Main report"), ("PREVAIL_appendix", "Appendix"), ("PREVAIL_preview", "Short preview"),
+              ("PREVAIL_scenario_A", "Scenario report")])  # step notebooks first (v03 on), then the reports
 
 
 def font_face():
@@ -67,11 +68,11 @@ def add_inbrief(nb):
     for cell in nb.cells:
         if cell.cell_type != "markdown":
             continue
-        m = re.match(r"## Section ([A-Z]?\d+)\.([^\n]*)\n?", cell.source)
+        m = re.match(r"## (Section|Step) ([A-Z]?\d+)\.([^\n]*)\n?", cell.source)
         if not m:
             continue
-        sec = m.group(1)
-        found = re.search(r"\*\*What Section " + re.escape(sec) + r" showed\.\*\*(.*?)(?:\n\n|\Z)", md_text, re.S)
+        word, sec = m.group(1), m.group(2)
+        found = re.search(r"\*\*What " + word + " " + re.escape(sec) + r" showed\.\*\*(.*?)(?:\n\n|\Z)", md_text, re.S)
         if not found:
             continue
         brief = " ".join(found.group(1).split())

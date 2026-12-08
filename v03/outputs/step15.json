@@ -1,0 +1,18 @@
+[
+  {
+    "step": "15",
+    "name": "frozen_p_stop_interim",
+    "value": 0.1186,
+    "unit": "probability",
+    "status": "modelled, frozen 8 Dec 2026",
+    "source": "outputs/results_main.json"
+  },
+  {
+    "step": "15",
+    "name": "frozen_p_win_by_full_analysis",
+    "value": 0.3926,
+    "unit": "probability",
+    "status": "modelled, frozen 8 Dec 2026",
+    "source": "outputs/results_main.json"
+  }
+]

@@ -1,0 +1,2 @@
+version,frozen_on,n_worlds,seed,p_stop_interim,p_mace4_cross_interim,p_mace3_cross_interim,p_win_by_full_analysis,p_win_at_final_if_continued,p_drug_works_after_broadway,effective_worlds
+v03,2026-12-08,200000,20261208,0.1186,0.1601,0.2169,0.3926,0.3109,0.9217,197422

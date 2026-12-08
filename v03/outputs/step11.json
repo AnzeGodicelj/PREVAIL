@@ -1,0 +1,26 @@
+[
+  {
+    "step": "11",
+    "name": "hr_needed_mace4_interim",
+    "value": 0.861814,
+    "unit": "observed HR (1,200 events)",
+    "status": "modelled from the company's p < 0.01",
+    "source": "transcript 30 Nov 2026"
+  },
+  {
+    "step": "11",
+    "name": "hr_needed_mace3_interim",
+    "value": 0.844928,
+    "unit": "observed HR (690 events)",
+    "status": "modelled (O'Brien-Fleming-type bar, assumed)",
+    "source": "Step 11"
+  },
+  {
+    "step": "11",
+    "name": "final_two_sided_p",
+    "value": 0.048702,
+    "unit": "p-value",
+    "status": "modelled (2.5% one-sided overall)",
+    "source": "Step 11"
+  }
+]

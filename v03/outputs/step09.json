@@ -1,0 +1,29 @@
+[
+  {
+    "step": "09",
+    "name": "mace3_log_ratio",
+    "value": [
+      1.227961,
+      0.164763
+    ],
+    "unit": "ln HR3 / ln HR4, mean and SD",
+    "status": "observed in five trials; SD as spread",
+    "source": "six outcome trials, Step 09"
+  },
+  {
+    "step": "09",
+    "name": "mace3_log_ratio_pooled",
+    "value": 1.308879,
+    "unit": "pooled over six trials",
+    "status": "observed",
+    "source": "Step 09"
+  },
+  {
+    "step": "09",
+    "name": "mace3_hr_gap_mean",
+    "value": 0.029667,
+    "unit": "HR4 - HR3",
+    "status": "observed",
+    "source": "Step 09"
+  }
+]

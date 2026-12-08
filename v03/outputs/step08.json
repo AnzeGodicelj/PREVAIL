@@ -1,0 +1,26 @@
+[
+  {
+    "step": "08",
+    "name": "broadway_log_hr",
+    "value": -0.235722,
+    "unit": "log hazard ratio, MACE-4, 1 year",
+    "status": "observed (exploratory)",
+    "source": "BROADWAY NEJM 2025, p.59"
+  },
+  {
+    "step": "08",
+    "name": "broadway_log_hr_se",
+    "value": 0.192844,
+    "unit": "standard error",
+    "status": "observed",
+    "source": "BROADWAY NEJM 2025, p.59"
+  },
+  {
+    "step": "08",
+    "name": "broadway_baseline_ldl_mmol",
+    "value": 2.539436,
+    "unit": "mmol/L",
+    "status": "observed",
+    "source": "BROADWAY NEJM 2025, Table 1"
+  }
+]
