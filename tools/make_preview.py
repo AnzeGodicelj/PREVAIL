@@ -1,14 +1,15 @@
 """Build v01/PREVAIL_preview.py: short standalone preview whose code cells are copied verbatim from the main report.
 
 Copying the code (not importing it) keeps the preview standalone while guaranteeing the same numbers.
-Usage: python tools/make_preview.py
+Usage: python tools/make_preview.py v02
 """
+import sys
 from pathlib import Path
 
 import jupytext
 from nbformat.v4 import new_markdown_cell, new_code_cell
 
-ROOT = Path(__file__).resolve().parents[1] / "v01"
+ROOT = Path(__file__).resolve().parents[1] / (sys.argv[1] if len(sys.argv) > 1 else "v02")
 main = jupytext.read(ROOT / "PREVAIL_main.py")
 code = [c for c in main.cells if c.cell_type == "code"]
 
@@ -28,20 +29,25 @@ cells = []
 cells.append(md("""
 # PREVAIL forecast: short preview
 
-**Preview, version v01.** Frozen on 8 December 2026. No PREVAIL outcome data are public on this date.
+**Preview, version v02.** Frozen on 8 December 2026 (replaces v01 of the same day). No PREVAIL outcome data are public
+on this date.
 
 This preview gives the key findings of the main report in about 20 pages. It has its own data and code (copied from
 the main report) and runs on its own. Its last section checks that its numbers match the main report.
 
-**What changed in version 01.** First version under the new brief: a new, independent analysis from primary sources.
-Every forecast number changed compared with the work of 3 December 2026.
+**What changed in version 02.** MACE-3's effect relative to MACE-4's now comes from six outcome trials (it was built
+from CTT event types in v01). The CTT benefit per mmol/L has its own value for each follow-up year (CTT 2010 web
+appendix), and the delivery factor k is recalibrated on it (0.59). The lipid worth is centred on the apoB reading,
+following genetic evidence (Ference et al., JAMA 2017). The company's "35-40% LDL-C lowering" is an upper scenario.
+The two cases of 3 December 2026 are named scenarios in the appendix. The stop chance went from 10.5% (v01) to 11.9%;
+the win chance by the full analysis fell from 42.6% to 39.3%.
 
 **The answer in one paragraph.** PREVAIL compares obicetrapib with placebo in 9,541 patients with atherosclerotic
-disease. We forecast a **10% chance that the trial stops for efficacy at the interim** (DSMB review, 1Q 2027) and a
-**43% chance of a win on the primary endpoint (MACE-4) by the full analysis**. If the trial continues, the chance of a
-final win is 36%. All three numbers are modelled. The main reason the chances are modest: the lipid evidence predicts a
-true hazard ratio near 0.91, while a stop needs an observed hazard ratio of about 0.86 or lower on MACE-4 and about
-0.85 on MACE-3.
+disease. We forecast a **12% chance that the trial stops for efficacy at the interim** (DSMB review, 1Q 2027) and a
+**39% chance of a win on the primary endpoint (MACE-4) by the full analysis**. If the trial continues, the chance of a
+final win is 31%. All three numbers are modelled. The main reason the chances are modest: the lipid evidence predicts a
+true MACE-4 hazard ratio near 0.92, while a stop needs an observed hazard ratio of about 0.86 or lower on MACE-4 and
+about 0.85 on MACE-3.
 """))
 cells.append(md("""
 ## Section P0. Settings and tools
@@ -53,7 +59,7 @@ cells.append(md("""
 **What we do.** We set the seeds, the number of simulated worlds, the colours and the chart tools. These are the same
 as in the main report.
 """))
-cells.append(new_code_cell(grab('VERSION = "v01"').replace('FIG_DIR = Path("figures_main")', 'FIG_DIR = Path("figures_preview")')))
+cells.append(new_code_cell(grab('VERSION = "').replace('FIG_DIR = Path("figures_main")', 'FIG_DIR = Path("figures_preview")')))
 cells.append(md("""
 ## Section P1. How many events, and when
 
@@ -88,11 +94,15 @@ cells.append(md("""
 **Why it matters.** The chance of a stop depends mostly on the true hazard ratio (HR: how fast events happen on
 obicetrapib, compared with placebo).
 
-**What we do.** Four steps. (1) BROADWAY gives obicetrapib's placebo-adjusted LDL-C fall: 31.5% averaged over year 1,
-24-30% later. apoB falls only 0.57 times as much. (2) The Cholesterol Treatment Trialists' (CTT) meta-analysis gives
-the risk cut per mmol/L of LDL-C, smaller in year 1 than later (the lag). (3) Five newer add-on drugs delivered on
-average 64% of the CTT-predicted benefit (the delivery factor k). (4) BROADWAY's own noisy MACE result (HR 0.79)
-reweights the simulated worlds a little toward a working drug.
+**What we do.** Five steps. (1) BROADWAY gives obicetrapib's placebo-adjusted LDL-C fall: 31.5% averaged over year 1,
+24-30% later. apoB falls only 0.57 times as much, and genetic evidence (Ference et al., JAMA 2017) says the benefit
+follows apoB; so each point of obicetrapib's LDL-C fall counts about 0.78 of a point (the lipid worth). (2) The
+Cholesterol Treatment Trialists' (CTT) meta-analysis gives the risk cut per mmol/L of LDL-C for each follow-up year,
+smaller in year 1 than later (the lag). (3) Five newer add-on drugs delivered on average 59% of the CTT-predicted
+benefit (the delivery factor k). (4) BROADWAY's own noisy MACE result (HR 0.79)
+reweights the simulated worlds a little toward a working drug. (5) In six outcome trials, the 3-point (hard-event)
+effect was on average 1.23 times the wider composite's on the log scale, so MACE-3's effect is set a little stronger
+than MACE-4's.
 
 **Toy example: the LDL-to-risk relationship with a lag.** A drug lowers LDL-C by 0.5 mmol/L. In year 1 the rate ratio
 is 0.88^0.5 = 0.94; later it is 0.77^0.5 = 0.88. A trial with 30% of its events in year 1 sees an HR of about 0.90.
@@ -101,19 +111,21 @@ cells.append(new_code_cell(grab("toy_ldl, toy_fall = 103.0, 0.30")))
 cells.append(new_code_cell(grab("toy_d = 0.5")))
 cells.append(new_code_cell(grab("BROADWAY = pd.read_csv")))
 cells.append(new_code_cell(grab('show_plot("broadway_lipid_path"')))
+cells.append(new_code_cell(grab("FERENCE = pd.read_csv")))
 cells.append(new_code_cell(grab("CTT = pd.read_csv")))
 cells.append(new_code_cell(grab('show_plot("ctt_lag"')))
 cells.append(new_code_cell(grab("ADDON = pd.read_csv")))
 cells.append(new_code_cell(grab('show_plot("addon_calibration"')))
 cells.append(new_code_cell(grab("CETP = pd.read_csv")))
 cells.append(new_code_cell(grab("LHR_BW_OBS = np.log(0.79)")))
+cells.append(new_code_cell(grab("PAIRS = pd.read_csv")))
 cells.append(md("""
 **What it shows.** Obicetrapib keeps a sizeable LDL-C fall, but its apoB fall is small. Newer add-on drugs delivered
-about 64% of the statin-based benefit per mmol/L (spread 0.22 across five trials). The same method predicts REVEAL
+about 59% of the statin-based benefit per mmol/L (spread 0.20 across five trials). The same method predicts REVEAL
 (anacetrapib) well: 0.94 predicted against 0.93 observed.
 
-**What Section P2 showed.** The lipid evidence points to a true MACE-4 hazard ratio near 0.91 at the interim, with an
-80% range of about 0.88 to 0.95 when the drug works (Section P5).
+**What Section P2 showed.** The lipid evidence points to a true MACE-4 hazard ratio near 0.92 at the interim, with an
+80% range of about 0.88 to 0.96 when the drug works, and a MACE-3 hazard ratio near 0.90 (Section P5).
 """))
 cells.append(md("""
 ## Section P3. Baseline LDL-C and placebo event rates in recent outcome trials
@@ -193,15 +205,17 @@ obs_stop = wq(np.exp(-2 * W["z4i"][sel_s] / np.sqrt(W["d4i"][sel_s])), WT[sel_s]
 obs_fin = wq(np.exp(-2 * W["z4f"][cont] / np.sqrt(W["d4f"][cont])), WT[cont], [10, 50, 90])  # observed MACE-4 HR at the final if continued
 print(f"Observed MACE-4 HR if stopped: median {obs_stop[1]:.3f} (80% range {obs_stop[0]:.3f}-{obs_stop[2]:.3f})")  # print
 print(f"Observed MACE-4 HR at the final if continued: median {obs_fin[1]:.3f} (80% range {obs_fin[0]:.3f}-{obs_fin[2]:.3f})")  # print
-for name, value, quoted in [("stop_10", obs_stop[0], 0.785), ("stop_50", obs_stop[1], 0.828), ("stop_90", obs_stop[2], 0.856),
-                            ("fin_10", obs_fin[0], 0.862), ("fin_50", obs_fin[1], 0.923), ("fin_90", obs_fin[2], 1.001)]:  # quoted in Section P7
+for name, value, quoted in [("stop_10", obs_stop[0], 0.790), ("stop_50", obs_stop[1], 0.833), ("stop_90", obs_stop[2], 0.857),
+                            ("fin_10", obs_fin[0], 0.870), ("fin_50", obs_fin[1], 0.930), ("fin_90", obs_fin[2], 1.006)]:  # quoted in Section P7
     check(name, value, quoted, 0.001)  # stop if a quoted number moves'''))
+cells.append(new_code_cell(grab("def futility(")))
 cells.append(md("""
-**What it shows.** A **10% chance of a stop at the interim** (10.5%) and a **43% chance of a MACE-4 win by the full
-analysis** (42.6%); 36% if the trial continues. The median true MACE-4 HR is 0.913 in the worlds where the drug works.
+**What it shows.** A **12% chance of a stop at the interim** (11.9%) and a **39% chance of a MACE-4 win by the full
+analysis** (39.3%); 31% if the trial continues. MACE-4 alone crosses in 16.0% of worlds and MACE-3 alone in 21.7%. The
+median true MACE-4 HR is 0.920 and MACE-3 HR 0.904 in the worlds where the drug works.
 
-**What Section P5 showed.** The stop chance is about 10% and the win chance by the full analysis about 43%, because the
-typical true effect (HR about 0.91) is weaker than the effect a stop needs to observe (about 0.86).
+**What Section P5 showed.** The stop chance is about 12% and the win chance by the full analysis about 39%, because the
+typical true MACE-4 effect (HR about 0.92) is weaker than the effect a stop needs to observe (about 0.86).
 """))
 cells.append(md("""
 ## Section P6. What moves the answer
@@ -217,25 +231,43 @@ first one first.
 """))
 cells.append(new_code_cell(grab("SENS = [")))
 cells.append(new_code_cell(grab('show_plot("sensitivity"')))
+cells.append(new_code_cell(grab("CO_SET = ")))
 cells.append(md("""
-**What it shows.** The delivery factor k moves the answer most (stop 4% to 25%, win 27% to 74%), then the lipid worth
-(apoB against LDL-C) and the lag. The event rate hardly matters.
+**What it shows.** The delivery factor k moves the answer most (stop 5.9% to 35.5%, win 28.4% to 73.6%). The company's
+"35-40% LDL-C lowering" held for the whole trial gives 25.2% / 58.5%; BROADWAY measured a fade to 24% at one year. The
+lipid worth (apoB against LDL-C, 9.0% to 21.3%) and the boundary rules come next. The event rate hardly matters, and the
+lag matters little once k is calibrated with it.
 
-**What Section P6 showed.** The forecast turns on how much benefit per mmol/L obicetrapib delivers. Under every single
-change, a stop stays unlikely.
+**The company's own lipid math.** Management says BROADWAY's lipid changes predict an 18-22% risk reduction. With the
+company's implicit choices (full statin-based benefit per mmol/L, LDL-C at face value, no year-1 lag), this model gives
+a median true MACE-4 HR of 0.80 and a 79% stop chance (the last code cell above). The main forecast measures these
+three inputs instead, which is why it is lower.
+
+**The cases of 3 December 2026.** Run through this model, the earlier assumptions give 68.9% / 87.2% (case A) and
+19.0% / 53.3% (case B), close to the 67% / 87% and 18% / 52% published then. The gap to this forecast comes from two
+assumptions in case A: the full statin-based benefit per mmol/L and LDL-C lowering held at 36.5% (appendix, Section A10).
+
+**What Section P6 showed.** The forecast turns on how much benefit per mmol/L obicetrapib delivers and whether its
+LDL-C lowering fades. Under every single change, a stop stays less likely than not.
 
 ## Section P7. Frozen forecast and scoring
 
-| Quantity | Forecast (8 Dec 2026, v01) |
+| Quantity | Forecast (8 Dec 2026, v02) |
 |---|---|
-| Stop for efficacy at the interim | 10% (10.5%) |
-| MACE-4 win by the full analysis | 43% (42.6%) |
-| Final win if the trial continues | 36% (35.8%) |
-| Observed MACE-4 HR if stopped | median 0.828, 80% range 0.785-0.856 |
-| Observed MACE-4 HR at the final if continued | median 0.923, 80% range 0.862-1.001 |
+| Stop for efficacy at the interim | 12% (11.9%) |
+| MACE-4 win by the full analysis | 39% (39.3%) |
+| Final win if the trial continues | 31% (31.1%) |
+| Observed MACE-4 HR if stopped | median 0.833, 80% range 0.790-0.857 |
+| Observed MACE-4 HR at the final if continued | median 0.930, 80% range 0.870-1.006 |
 
-**Scoring at the interim:** Brier score (outcome − 0.105)², where the outcome is 1 for a stop. If stopped, check the
-observed MACE-4 HR against 0.785-0.856. If continued, the chance of a final win becomes 36%.
+**Scoring at the interim:** Brier score (outcome − 0.119)², where the outcome is 1 for a stop. If stopped, check the
+observed MACE-4 HR against 0.790-0.857. If continued, the chance of a final win becomes 31%.
+
+**If the DSMB also has a futility rule.** PREVAIL's DSMB has futility criteria (Q3 2026 10-Q), but the rule is not
+public. With the rule of another CETP-inhibitor trial, dal-OUTCOMES (stop if the chance of a final win under a 15%
+reduction falls below 20%), the code cell after the observed-HR check gives a 37.7% chance of a futility stop, about
+three times the efficacy-stop chance; the overall win chance hardly moves (38.8%), and after a "continue" the chance of
+a final win rises to 53.5%. This is not part of the main forecast.
 
 **What Section P7 showed.** The forecast is frozen with its date and a scoring rule written before the readout.
 """))
@@ -246,10 +278,10 @@ cells.append(md("""
 
 **Why it matters.** The preview must not drift from the main report.
 
-**What we do.** We read the main report's saved results (`outputs/results_main.json`, written when the main report
-runs) and compare. Run the main report first.
+**What we do.** We read the main report's saved results (`outputs/results_main.json`) and the appendix's bridge
+results (`outputs/results_appendix.json`) and compare. Run the main report and the appendix first.
 
-**Toy example: a match check.** 10.48% and 10.48% match; 10.48% and 10.9% do not.
+**Toy example: a match check.** 11.86% and 11.86% match; 11.86% and 11.6% do not.
 """))
 cells.append(new_code_cell('''MAIN_SAVED = json.loads((OUT_DIR / "results_main.json").read_text(encoding="utf-8"))  # the main report's frozen results
 pairs = {"p_stop_interim": P_STOP, "p_win_by_full_analysis": P_SUCCESS, "p_win_at_final_if_continued": P_WIN_IF_CONT,
@@ -258,7 +290,11 @@ for key, value in pairs.items():  # each headline number
     assert abs(value - MAIN_SAVED[key]) < 1e-4, f"{key}: preview {value:.4f}, main {MAIN_SAVED[key]}"  # stop if they differ
     print(f"{key}: preview {value:.4f} = main {MAIN_SAVED[key]:.4f}")  # print the match
 assert MAIN_SAVED["version"] == VERSION, "versions differ"  # same version
-print("All preview numbers match the main report.")  # result'''))
+print("All preview numbers match the main report.")  # result
+APPX_SAVED = json.loads((OUT_DIR / "results_appendix.json").read_text(encoding="utf-8"))  # appendix bridge results (run the appendix first)
+for key, quoted in [("case_a_stop", 68.9), ("case_a_win", 87.2), ("case_b_stop", 19.0), ("case_b_win", 53.3)]:  # quoted in Section P6
+    check(key, APPX_SAVED[key], quoted, 0.1)  # stop if a quoted number moves
+print("The 3 December scenario numbers quoted in Section P6 match the appendix.")  # result'''))
 cells.append(md("""
 **What it shows.** Every headline number of the preview equals the main report's saved number.
 
@@ -268,11 +304,13 @@ cells.append(md("""
 
 The preview uses the primary sources listed in the main report, Section 13: the BROADWAY, REVEAL, ACCELERATE,
 FOURIER, ODYSSEY OUTCOMES, IMPROVE-IT, CLEAR Outcomes, REDUCE-IT and VESALIUS-CV papers (NEJM), the CTT 2010
-meta-analysis (Lancet), NewAmsterdam's press releases of 7 May and 4 November 2026, its investor presentations of
-5 August and 4 November 2026, the transcript of 30 November 2026 and the ClinicalTrials.gov record NCT05202509.
+meta-analysis and its web appendix (Lancet), Ference et al. 2017 (JAMA), NewAmsterdam's press releases of 7 May and 4 November 2026, its investor presentations of
+5 August and 4 November 2026, its Q3 2026 10-Q, the transcripts of 7 May, 9 June and 30 November 2026 and of a fireside
+chat after the AHA 2026 meeting, and the ClinicalTrials.gov record NCT05202509.
 
 - BROADWAY: https://doi.org/10.1056/NEJMoa2415820
 - CTT 2010: https://doi.org/10.1016/S0140-6736(10)61350-5
+- Ference 2017: https://doi.org/10.1001/jama.2017.11467
 - REVEAL: https://doi.org/10.1056/NEJMoa1706444
 - ACCELERATE: https://doi.org/10.1056/NEJMoa1609581
 - FOURIER: https://doi.org/10.1056/NEJMoa1615664

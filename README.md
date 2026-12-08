@@ -11,10 +11,11 @@ notebooks (jupytext `.py` and executed `.ipynb`), the no-code reports (HTML and 
 | Version | Frozen on | Stop at interim | MACE-4 win by full analysis | Folder |
 |---|---|---|---|---|
 | v01 | 8 Dec 2026 | 10.5% | 42.6% | [`v01/`](v01/) |
+| v02 | 8 Dec 2026 | 11.9% | 39.3% | [`v02/`](v02/) |
 
 Files at the top level (`PREVAIL_all_in_one.*`, `PREVAIL_simple.ipynb`, `build_data.py`, the CSV files and
 `20261203_PREVAIL_notebook.zip`) are earlier work from before the current brief. They are kept for the record and are
-not inputs to v01.
+not inputs to v01 or v02.
 
 `tools/` holds the build helpers used to produce each version: `run_notebook.py` (execute a notebook from a clean
 kernel), `make_preview.py` (copy the main report's code into the standalone preview) and `build_reports.py` (no-code
