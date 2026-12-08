@@ -6,7 +6,7 @@ freeze date.
 
 ## What changed in version 01
 
-Everything is new. No earlier model, memo or broker forecast is an input. Guggenheim material is not used or named.
+Everything is new. No earlier model, memo or broker forecast is an input.
 
 **Did any forecast number change? Yes — all of them.** The work of 3 December 2026 gave two cases; v01 gives one
 forecast.
