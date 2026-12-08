@@ -7,6 +7,7 @@
 | `PREVAIL_main.py` / `.ipynb` | Main report: one argument, one main model for each question |
 | `PREVAIL_appendix.py` / `.ipynb` | Appendix: alternatives, sensitivity analyses, method checks, earlier frozen versions |
 | `PREVAIL_preview.py` / `.ipynb` | Short standalone preview (about 20 pages); its last section checks that it matches the main report |
+| `PREVAIL_scenario_A.py` / `.ipynb` | Scenario report: the broker case of 3 December 2026, assumption by assumption (runs the main report silently first) |
 | `requirements.txt` | The five Python packages the notebooks need |
 | `fonts/` | Roboto Condensed (regular, bold, italic) and its licence; charts fall back to Arial if missing |
 | `sources/` | Cropped screenshots of the source pages that the notebooks show next to their numbers |
@@ -26,6 +27,7 @@ files are the same notebooks, already run, with all outputs.
    1. `PREVAIL_main.ipynb` (or `PREVAIL_main.py`): about 15 seconds. It writes `outputs/results_main.json`.
    2. `PREVAIL_appendix.ipynb`: about 25 seconds. It re-runs the main code silently, then the alternatives.
    3. `PREVAIL_preview.ipynb`: about 10 seconds. Its last section compares its numbers with `outputs/results_main.json`.
+   4. `PREVAIL_scenario_A.ipynb` (optional): about 15 seconds. It re-runs the main code silently, then the broker scenario.
 
 In Positron or VS Code you can open a `.py` file and run its cells one by one; each `# %%` line starts a cell.
 

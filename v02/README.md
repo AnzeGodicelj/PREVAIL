@@ -94,6 +94,29 @@ New context, with no effect on the numbers:
 - One conflict is recorded: the Q3 2026 10-Q still lists cardiovascular death and total stroke in the MACE endpoint; the
   Investor Day (slide 87) describes the 2026 change to CHD death and ischaemic stroke. The report follows the Investor Day.
 
+## Addendum: scenario report on the 3 December broker case (forecast unchanged)
+
+`PREVAIL_scenario_A.py` / `.ipynb` and `reports/PREVAIL_scenario_A_v02.pdf` (12 pages) take case A of 3 December 2026
+(36.5% LDL-C lowering held for the whole trial, from a broker note of 18 May 2026; the full statin-trial benefit per
+mmol/L) and list all 17 of its numbers with their source, status, the case for each and the counter-evidence.
+Run in this model it gives a 68.9% stop chance and 87.2% win chance, with a median true MACE-4 HR of 0.800 at the
+interim, the same as the company's own 18-22% lipid math. Replacing one assumption at a time with the v02 value:
+
+| Change from case A | Stop at interim | Win by the end |
+|---|---|---|
+| Case A | 68.9% | 87.2% |
+| Benefit per mmol/L as add-on drugs delivered (k 0.59) | 30.7% | 66.8% |
+| LDL-C fades as in BROADWAY | 38.7% | 75.5% |
+| Lipid worth centred on apoB | 48.5% | 79.1% |
+| Effect built as in v02 (CTT by year, benefit from day 0) | 73.9% | 87.7% |
+| MACE-3 from the six-trial ratio | 67.4% | 87.2% |
+| Event counts from the v02 accrual model | 70.0% | 87.2% |
+| Bars and correlation as in v02 | 69.3% | 87.2% |
+| LDL-C fade and k 0.59 together | 12.3% | 43.2% |
+
+Two numbers carry the whole gap to the main forecast: how long LDL-C lowering holds, and how much benefit each mmol/L
+buys.
+
 ## Files
 
 | File | What it is |
@@ -101,6 +124,7 @@ New context, with no effect on the numbers:
 | `PREVAIL_main.py`, `.ipynb` | Main report (Sections 0–13, 14 figures, every quoted number asserted) |
 | `PREVAIL_appendix.py`, `.ipynb` | Appendix A1–A11 (frozen record, boundaries, power map, patient-level checks, type I error, k × worth, DSMB discretion, final date, formulas, 3 Dec bridge, sources) |
 | `PREVAIL_preview.py`, `.ipynb` | Standalone preview, 20 pages; its last section asserts it matches the main report |
+| `PREVAIL_scenario_A.py`, `.ipynb` | Scenario report on the 3 Dec broker case, 12 pages (addendum) |
 | `reports/*_v02.html`, `reports/*_v02.pdf` | No-code reports (main 47 pages, appendix 15, preview 20) |
 | `PREVAIL_v02_run_kit.zip` | Tested run kit: notebooks, .py files, requirements.txt, fonts/, sources/, HOW_TO_RUN.md |
 | `outputs/` | Frozen forecast (`results_main.json`, `frozen_forecast_v02.csv`), bridge results, key tables |

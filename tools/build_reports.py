@@ -20,7 +20,8 @@ VDIR = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path("v01").resolve
 VERSION = VDIR.name
 DATE = "8 December 2026"
 CHROME = "/usr/bin/google-chrome"
-REPORTS = [("PREVAIL_main", "Main report"), ("PREVAIL_appendix", "Appendix"), ("PREVAIL_preview", "Short preview")]
+REPORTS = [("PREVAIL_main", "Main report"), ("PREVAIL_appendix", "Appendix"), ("PREVAIL_preview", "Short preview"),
+           ("PREVAIL_scenario_A", "Scenario report")]
 
 
 def font_face():
