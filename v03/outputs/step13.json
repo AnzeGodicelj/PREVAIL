@@ -1,0 +1,34 @@
+[
+  {
+    "step": "13",
+    "name": "observed_hr4_if_stopped_median",
+    "value": 0.832679,
+    "unit": "hazard ratio",
+    "status": "modelled",
+    "source": "Step 13"
+  },
+  {
+    "step": "13",
+    "name": "p_futility_stop_dal_rule",
+    "value": 0.377379,
+    "unit": "probability (conditional on a dal-OUTCOMES-type rule)",
+    "status": "modelled",
+    "source": "dal-OUTCOMES appendix p.3; Step 13"
+  },
+  {
+    "step": "13",
+    "name": "p_continue_dal_rule",
+    "value": 0.504067,
+    "unit": "probability",
+    "status": "modelled",
+    "source": "Step 13"
+  },
+  {
+    "step": "13",
+    "name": "p_win_after_continue_dal_rule",
+    "value": 0.534805,
+    "unit": "probability",
+    "status": "modelled",
+    "source": "Step 13"
+  }
+]

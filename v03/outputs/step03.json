@@ -1,0 +1,18 @@
+[
+  {
+    "step": "03",
+    "name": "added_events_low",
+    "value": 0.224009,
+    "unit": "share of the narrower MACE-4 count",
+    "status": "modelled from FOURIER placebo counts",
+    "source": "FOURIER NEJM 2017, Table 2"
+  },
+  {
+    "step": "03",
+    "name": "added_events_high",
+    "value": 0.382084,
+    "unit": "share of the narrower MACE-4 count",
+    "status": "modelled from FOURIER placebo counts",
+    "source": "FOURIER NEJM 2017, Table 2"
+  }
+]

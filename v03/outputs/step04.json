@@ -1,0 +1,48 @@
+[
+  {
+    "step": "04",
+    "name": "ldl_fall_year1_pct",
+    "value": 31.52274,
+    "unit": "% placebo-adjusted, time-averaged over year 1",
+    "status": "observed",
+    "source": "BROADWAY NEJM 2025, Table 2"
+  },
+  {
+    "step": "04",
+    "name": "ldl_fall_later_pct",
+    "value": [
+      24.0,
+      30.2
+    ],
+    "unit": "% placebo-adjusted after year 1",
+    "status": "assumed from BROADWAY days 270-365",
+    "source": "BROADWAY NEJM 2025, Table 2"
+  },
+  {
+    "step": "04",
+    "name": "ldl_loss_per_year",
+    "value": [
+      0.0,
+      0.04
+    ],
+    "unit": "share of the effect lost each later year",
+    "status": "assumed",
+    "source": "Step 04"
+  },
+  {
+    "step": "04",
+    "name": "baseline_ldl_mmol",
+    "value": 2.663563,
+    "unit": "mmol/L",
+    "status": "company statement",
+    "source": "investor presentation 4 Nov 2026, slide 25 (103 mg/dL)"
+  },
+  {
+    "step": "04",
+    "name": "apob_over_ldl_obicetrapib",
+    "value": 0.571463,
+    "unit": "apoB fall / LDL-C fall",
+    "status": "observed",
+    "source": "BROADWAY NEJM 2025, Table 2"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "step": "07",
+    "name": "k",
+    "value": [
+      0.590587,
+      0.195097
+    ],
+    "unit": "mean and SD of the delivered share (cut at 0)",
+    "status": "computed from five trials; SD assumed",
+    "source": "Step 07"
+  },
+  {
+    "step": "07",
+    "name": "k_by_trial",
+    "value": {
+      "IMPROVE-IT": 0.7003,
+      "FOURIER": 0.6124,
+      "ODYSSEY OUTCOMES": 0.5783,
+      "CLEAR Outcomes": 1.007,
+      "VESALIUS-CV": 0.5068
+    },
+    "unit": "delivered share",
+    "status": "modelled from observed HRs",
+    "source": "IMPROVE-IT, FOURIER, ODYSSEY, CLEAR, VESALIUS-CV"
+  },
+  {
+    "step": "07",
+    "name": "k_standard_error",
+    "value": 0.072899,
+    "unit": "standard error of the mean",
+    "status": "modelled",
+    "source": "Step 07"
+  },
+  {
+    "step": "07",
+    "name": "reveal_predicted_hr",
+    "value": 0.936796,
+    "unit": "hazard ratio",
+    "status": "modelled (check: observed 0.93)",
+    "source": "REVEAL NEJM 2017"
+  },
+  {
+    "step": "07",
+    "name": "cetp_other_predicted_hr",
+    "value": {
+      "ILLUMINATE": 0.9417,
+      "dal-OUTCOMES": 1.0
+    },
+    "unit": "hazard ratio",
+    "status": "modelled (observed 1.25 and 1.04)",
+    "source": "ILLUMINATE 2007; dal-OUTCOMES 2012"
+  }
+]

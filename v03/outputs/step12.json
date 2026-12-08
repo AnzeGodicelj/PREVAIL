@@ -1,0 +1,77 @@
+[
+  {
+    "step": "12",
+    "name": "p_stop_interim",
+    "value": 0.118554,
+    "unit": "probability",
+    "status": "modelled",
+    "source": "Step 12"
+  },
+  {
+    "step": "12",
+    "name": "p_win_by_full_analysis",
+    "value": 0.392567,
+    "unit": "probability",
+    "status": "modelled",
+    "source": "Step 12"
+  },
+  {
+    "step": "12",
+    "name": "p_win_at_final_if_continued",
+    "value": 0.310867,
+    "unit": "probability",
+    "status": "modelled",
+    "source": "Step 12"
+  },
+  {
+    "step": "12",
+    "name": "p_mace4_cross_interim",
+    "value": 0.16007,
+    "unit": "probability",
+    "status": "modelled",
+    "source": "Step 12"
+  },
+  {
+    "step": "12",
+    "name": "p_mace3_cross_interim",
+    "value": 0.216936,
+    "unit": "probability",
+    "status": "modelled",
+    "source": "Step 12"
+  },
+  {
+    "step": "12",
+    "name": "true_hr4_interim_median_drug_works",
+    "value": 0.91975,
+    "unit": "hazard ratio",
+    "status": "modelled",
+    "source": "Step 12"
+  },
+  {
+    "step": "12",
+    "name": "mace3_share_of_mace4",
+    "value": [
+      0.5,
+      0.65
+    ],
+    "unit": "share",
+    "status": "assumed from Step 10",
+    "source": "Step 12"
+  },
+  {
+    "step": "12",
+    "name": "stroke_share_of_mace3",
+    "value": 0.318152,
+    "unit": "share",
+    "status": "observed (REVEAL placebo)",
+    "source": "REVEAL NEJM 2017, Figure 2"
+  },
+  {
+    "step": "12",
+    "name": "p_no_benefit",
+    "value": 0.1,
+    "unit": "probability",
+    "status": "assumed",
+    "source": "Step 12"
+  }
+]

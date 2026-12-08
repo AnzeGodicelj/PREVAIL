@@ -10,8 +10,15 @@ import jupytext
 from nbformat.v4 import new_markdown_cell, new_code_cell
 
 ROOT = Path(__file__).resolve().parents[1] / (sys.argv[1] if len(sys.argv) > 1 else "v02")
-main = jupytext.read(ROOT / "PREVAIL_main.py")
-code = [c for c in main.cells if c.cell_type == "code"]
+if (ROOT / "PREVAIL_main.py").exists():  # v01, v02: one main report
+    main = jupytext.read(ROOT / "PREVAIL_main.py")
+    code = [c for c in main.cells if c.cell_type == "code"]
+else:  # v03 on: the main report is split into step notebooks
+    main = jupytext.read(ROOT / "step00_settings.py")
+    code = [c for f in sorted(ROOT.glob("step[0-9][0-9]_*.py")) for c in jupytext.read(f).cells if c.cell_type == "code"]  # every step's code
+    code = [c for c in code if not c.source.startswith("from pathlib import Path  # file paths that work on Mac and Windows\nif \"run_earlier_steps\"")]  # drop the step-loading cells
+    code = [c for c in code if not c.source.startswith("save_outputs(")]  # drop the ledger cells
+VER = ROOT.name  # version label
 
 
 def grab(marker):
@@ -29,8 +36,8 @@ cells = []
 cells.append(md("""
 # PREVAIL forecast: short preview
 
-**Preview, version v02.** Frozen on 8 December 2026 (replaces v01 of the same day). No PREVAIL outcome data are public
-on this date.
+**Preview, version {VER}.** Frozen on 8 December 2026. No PREVAIL outcome data are public on this date. The numbers
+are those of v02; v03 only splits the main report into 16 step notebooks.
 
 This preview gives the key findings of the main report in about 20 pages. It has its own data and code (copied from
 the main report) and runs on its own. Its last section checks that its numbers match the main report.
@@ -59,7 +66,7 @@ cells.append(md("""
 **What we do.** We set the seeds, the number of simulated worlds, the colours and the chart tools. These are the same
 as in the main report.
 """))
-cells.append(new_code_cell(grab('VERSION = "').replace('FIG_DIR = Path("figures_main")', 'FIG_DIR = Path("figures_preview")')))
+cells.append(new_code_cell(grab('VERSION = "').replace('FIG_DIR = Path("figures_main")', 'FIG_DIR = Path("figures_preview")').replace('FIG_DIR = Path("figures_step00")', 'FIG_DIR = Path("figures_preview")')))
 cells.append(md("""
 ## Section P1. How many events, and when
 
@@ -325,7 +332,9 @@ chat after the AHA 2026 meeting, and the ClinicalTrials.gov record NCT05202509.
 - Press release 4 Nov 2026: https://finviz.com/news/415306/newamsterdam-pharma-provides-corporate-update-and-reports-third-quarter-financial-results
 """))
 
-nb = jupytext.read(ROOT / "PREVAIL_main.py")
+for c in cells:  # fill in the version label
+    c.source = c.source.replace("{VER}", VER)
+nb = jupytext.read(ROOT / ("PREVAIL_main.py" if (ROOT / "PREVAIL_main.py").exists() else "step00_settings.py"))
 nb.cells = cells
 jupytext.write(nb, ROOT / "PREVAIL_preview.py", fmt="py:percent")
 print("wrote", ROOT / "PREVAIL_preview.py", len(cells), "cells")

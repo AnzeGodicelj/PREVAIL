@@ -1,0 +1,24 @@
+[
+  {
+    "step": "14",
+    "name": "stop_range_single_changes",
+    "value": [
+      5.105709,
+      35.521147
+    ],
+    "unit": "percent",
+    "status": "modelled",
+    "source": "Step 14"
+  },
+  {
+    "step": "14",
+    "name": "win_range_single_changes",
+    "value": [
+      28.358396,
+      73.643265
+    ],
+    "unit": "percent",
+    "status": "modelled",
+    "source": "Step 14"
+  }
+]

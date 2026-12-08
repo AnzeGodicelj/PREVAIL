@@ -1,0 +1,51 @@
+[
+  {
+    "step": "05",
+    "name": "apob_over_ldl_evolocumab",
+    "value": 0.8,
+    "unit": "apoB fall / LDL-C fall",
+    "status": "observed",
+    "source": "VESALIUS-CV NEJM 2026, p.120"
+  },
+  {
+    "step": "05",
+    "name": "worth_apob_reading",
+    "value": 0.714328,
+    "unit": "worth relative to the reference drugs",
+    "status": "observed ratio of ratios",
+    "source": "Step 05"
+  },
+  {
+    "step": "05",
+    "name": "ference_apob_ratio",
+    "value": [
+      1.086098,
+      0.206532
+    ],
+    "unit": "per-apoB benefit, discordant / LDL-C variants (estimate, SE)",
+    "status": "observed (genetic)",
+    "source": "Ference JAMA 2017, Figure 4"
+  },
+  {
+    "step": "05",
+    "name": "lipid_worth",
+    "value": [
+      0.775831,
+      0.147532
+    ],
+    "unit": "mean and SD, cut at 0 and 1",
+    "status": "assumed formula on observed inputs",
+    "source": "Step 05"
+  },
+  {
+    "step": "05",
+    "name": "nonhdl_over_ldl_mgdl",
+    "value": [
+      1.150307,
+      1.222364
+    ],
+    "unit": "non-HDL-C fall / LDL-C fall in mg/dL, days 84 and 365",
+    "status": "observed",
+    "source": "BROADWAY Table 2; Investor Day slide 93"
+  }
+]

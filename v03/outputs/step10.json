@@ -1,0 +1,21 @@
+[
+  {
+    "step": "10",
+    "name": "mace3_share_range_trials",
+    "value": [
+      0.488423,
+      0.71521
+    ],
+    "unit": "MACE-3 events / MACE-4 events",
+    "status": "observed",
+    "source": "Step 10 table"
+  },
+  {
+    "step": "10",
+    "name": "corr_baseline_ldl_vs_rate",
+    "value": -0.26297,
+    "unit": "correlation across trials",
+    "status": "observed",
+    "source": "Step 10 table"
+  }
+]

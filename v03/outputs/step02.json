@@ -1,0 +1,18 @@
+[
+  {
+    "step": "02",
+    "name": "logrank_variance_ratio",
+    "value": 0.999938,
+    "unit": "simulated variance / (D / 4)",
+    "status": "modelled (simulation)",
+    "source": "Step 02"
+  },
+  {
+    "step": "02",
+    "name": "z_shortcut",
+    "value": "z = -ln(HR) x sqrt(D) / 2 + Normal noise",
+    "unit": "formula",
+    "status": "standard result, checked by simulation",
+    "source": "Step 02"
+  }
+]
