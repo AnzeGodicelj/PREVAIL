@@ -1,0 +1,18 @@
+no,number,base_case,source,status,step,scenario_v03
+1,"LDL-C lowering, placebo-adjusted",36.5% for the whole trial,"a broker note of 18 May 2026 (pooled obicetrapib trials); company: 35-40% (investor presentation 4 Nov 2026, slide 3)",secondary; company statement,04,"31.5% in year 1, then 24.0-30.2% losing 0-4% a year"
+2,Benefit per mmol/L relative to statin trials (k),1.00 +/- 0.25,working assumption of 3 Dec 2026; spread from the 3 Dec model,assumed,07,0.59 +/- 0.20
+3,Lipid worth of each point of LDL-C lowering,1.00 (LDL-C at face value),working assumption of 3 Dec 2026,assumed,05,0.78 +/- 0.15 (apoB-centred)
+4,Benefit in the first 6 months,none,broker notes of 18 May and 13 Sep 2026 (curves separate at about day 200); company: Investor Day slide 89,secondary; company statement,06,CTT year 0-1 values from day 0
+5,Benefit per mmol/L by event type and year,"five event types; years 1, 2, 3 on",a broker note of 8 Sep 2026 reproducing CTT 2010 (years 1 and 2); 3 Dec model (five types; year 3 on),secondary; assumed,06,CTT web appendix values for years 0-1 to 5+
+6,Event mix and timing,3 Dec model shares by type and half-year,3 Dec model,assumed,"03, 06",v03 accrual model by follow-up year
+7,MACE-3 effect against MACE-4,MACE-3 HR 0.01-0.07 below MACE-4's,working rule of 2 Dec 2026; a broker note of 8 Sep 2026,secondary; assumed,09,log ratio 1.23 +/- 0.16 (six trials)
+8,MACE-4 events at the interim,"1,200",moderator's arithmetic at the conference of 30 Nov 2026; company: more than 950,company statement (lower bound),01,"median 1,210 (1,087-1,337)"
+9,MACE-4 events at the final,"1,530",company: 25-30% more events (transcript 30 Nov 2026),company statement,01,1.25-1.30 times the interim
+10,MACE-3 events at the interim,640 (53% of MACE-4),3 Dec model; BROADWAY: 63 hard of 114 MACE-4 events (55%),assumed; observed check,01,50-65% of MACE-4
+11,MACE-4 interim bar,p < 0.01 two-sided,company (transcript 30 Nov 2026),company statement,10,p < 0.01 two-sided
+12,MACE-3 interim bar,p < 0.025 two-sided,user's notes of a management meeting (2 Dec 2026); CEO: lower than MACE-4's (9 Jun 2026),meeting notes; company statement,10,O'Brien-Fleming-type at t (about p < 0.027)
+13,Correlation of the two tests,0.71,3 Dec model (simulated patients),modelled,10,square root of D3/D4 (about 0.77)
+14,Final MACE-4 bar,z 1.97 (keeps 2.5% one-sided overall),calculated,modelled,10,same rule
+15,Chance the drug does nothing,10%,"ACCELERATE (LDL-C fell, no benefit)",assumed,08,10%
+16,BROADWAY's MACE result as evidence,not used,3 Dec model did not use it,assumed,08,used as a weight
+17,Baseline LDL-C,103 mg/dL,"company (investor presentation 4 Nov 2026, slide 25)",company statement,04,103 mg/dL

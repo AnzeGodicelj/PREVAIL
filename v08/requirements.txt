@@ -1,0 +1,7 @@
+# Python 3.10 or later. Install with: pip install -r requirements.txt
+# ipykernel lets a notebook editor (Jupyter, VS Code or Positron) run the notebooks, and lets run_all_steps.py show tables.
+numpy>=2.0
+pandas>=2.0
+scipy>=1.11
+matplotlib>=3.8
+ipykernel>=6.0
