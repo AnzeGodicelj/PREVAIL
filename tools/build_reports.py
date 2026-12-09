@@ -18,7 +18,7 @@ from playwright.sync_api import sync_playwright
 
 VDIR = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path("v01").resolve()
 VERSION = VDIR.name
-DATE = {"v06": "9 December 2026 (forecast frozen on 8 December 2026)"}.get(VERSION, "8 December 2026")  # v06 was written a day after the freeze
+DATE = {"v06": "9 December 2026 (forecast frozen on 8 December 2026)", "v07": "9 December 2026 (forecast frozen on 8 December 2026)"}.get(VERSION, "8 December 2026")  # v06 was written a day after the freeze
 CHROME = "/usr/bin/google-chrome"
 REPORTS = ([(f.stem, f"Step {f.stem[4:6]}") for f in sorted(VDIR.glob("step[0-9][0-9]_*.ipynb"))]
            + [("PREVAIL_main", "Main report"), ("PREVAIL_appendix", "Appendix"), ("PREVAIL_preview", "Short preview"),

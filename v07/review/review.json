@@ -1,0 +1,41 @@
+{
+  "note": "Review of the v05 figure set (25 charts) as a handling editor would read it. Story only; chart craft was handled in v05. 'done_in_v06' says what was acted on.",
+  "hook_verdict": {
+    "would_send_for_review": "weak",
+    "fig1_is": "A method map: how one simulated world is built (step 00, Figure 1)",
+    "why": "The first chart explains the machinery before the reader knows the answer. The answer (case A against the alternative on every outcome) is the last chart of the last step. The project brief asks to answer the decision first.",
+    "fig1_should_be": "The headline: both forecasts on the six outcomes, with the gap, followed by one sentence naming the two inputs that carry it"
+  },
+  "arc": [
+    {"fig": "00-F1 (new)", "role": "hook", "one_line": "The answer first: about 2 in 3 under case A, about 1 in 8 under the alternative"},
+    {"fig": "00-F3 (was 00-F1)", "role": "mechanism", "one_line": "How one world becomes a decision"},
+    {"fig": "02-F1 and 02-F2 (new)", "role": "mechanism", "one_line": "Four patients, two events; why the score is standardized"},
+    {"fig": "02-F3 and 02-F4 (were 02-F1, 02-F2)", "role": "mechanism", "one_line": "The shortcut holds for a PREVAIL-sized trial"},
+    {"fig": "10-F1 and 10-F2", "role": "mechanism", "one_line": "The bars, and the double requirement"},
+    {"fig": "01, 03-09", "role": "evidence", "one_line": "One chart per input, with the counter-evidence"},
+    {"fig": "11-F1 and 11-F2", "role": "application", "one_line": "The forecast"},
+    {"fig": "12-F1 and 12-F2", "role": "application", "one_line": "The same answer as events needed"},
+    {"fig": "13-F1 and 13-F2", "role": "application", "one_line": "What stop and continue would mean"},
+    {"fig": "14-F1 to 14-F3", "role": "application", "one_line": "Which inputs carry the gap"},
+    {"fig": "15-F1", "role": "application", "one_line": "The frozen record"},
+    {"fig": "16-F1 to 16-F5 (new)", "role": "application", "one_line": "Standard and Bayesian readings of the same result"},
+    {"fig": "17-F1 and 17-F2 (new)", "role": "application", "one_line": "Diabetes: no weaker effect; at most a small help"}
+  ],
+  "figure_moves": [
+    {"what": "Headline comparison", "from_fig": "15-F1", "to_fig": "00-F1", "why": "Answer first; step 15 keeps its copy as the record", "done_in_v06": true}
+  ],
+  "missing_panels": [
+    {"target_fig": "step 02", "what_to_show": "The four patients as lines, with the risk set at each event", "analysis_needed": "none (drawn from the table)", "done_in_v06": true},
+    {"target_fig": "step 02", "what_to_show": "Scores of no-effect trials of two sizes, raw and standardized", "analysis_needed": "2,000 simulated null trials at 200 and 2,000 patients", "done_in_v06": true},
+    {"target_fig": "step 00", "what_to_show": "The Normal curve with the 5% and 1% tails and two example Z values", "analysis_needed": "none", "done_in_v06": true},
+    {"target_fig": "step 16", "what_to_show": "Prior, data and posterior for a result at the bar; power against assurance; readings of one result by prior; estimates after an early stop; k from few trials", "analysis_needed": "conjugate Normal update; weighting of the saved worlds; random-effects pooling three ways", "done_in_v06": true},
+    {"target_fig": "step 17", "what_to_show": "Ratio of hazard ratios with and without diabetes by trial; stop chance against that ratio", "analysis_needed": "subgroup hazard ratios from the trial papers; rerun of the saved worlds", "done_in_v06": true},
+    {"target_fig": "step 11", "what_to_show": "A handful of single worlds drawn one by one (truth, luck, Z, decision) before the histogram of all worlds", "analysis_needed": "none (first rows of the worlds table)", "done_in_v06": false, "why_not": "Step 11 shows these worlds as a table; a chart is advice for a later version"}
+  ],
+  "kill_list": [],
+  "advice_not_acted_on": [
+    "12-F1 (lower panel) repeats the distribution of 11-F1; kept because the two panels are read together",
+    "11-F2, 13-F2 and 15-F1 all show outcome shares; kept because each adds one thing (the first result, futility, the record)"
+  ],
+  "boldest_defensible_fig1": "The same trial has about a 2 in 3 chance of stopping early under case A and about 1 in 8 under the measured alternative; the gap is two inputs, not the statistics."
+}

@@ -1,0 +1,12 @@
+change from the base case,stop (%),win by the end (%),median true MACE-4 HR,step,computed in,stop change (points)
+None: the base case,68.85,87.16,0.8,11,this step,0.0
+"LDL-C fades as in BROADWAY (30.9%, 29.2%, then 24.0%)",38.72,75.45,0.86,04,this step,-30.13
+Benefit per mmol/L as add-on drugs delivered (k 0.59 ± 0.20),30.73,66.8,0.88,07,this step,-38.13
+Lipid worth centred on apoB (0.78 ± 0.15),48.53,79.05,0.84,05,this step,-20.33
+MACE-3 from the six-trial log ratio (1.23 ± 0.16),67.38,87.15,0.8,09,this step,-1.48
+BROADWAY's MACE result used as a weight,72.28,90.1,0.8,08,this step,3.42
+LDL-C fade and k 0.59 together,12.26,43.19,0.92,"04, 07",this step,-56.59
+"Effect built as in v03 (CTT by year, benefit from day 0)",73.91,87.69,0.78,06,v03 (quoted),5.06
+"Event counts drawn as in v03 (median 1,210)",70.05,87.19,0.8,01,v03 (quoted),1.19
+MACE-3 bar and correlation as in v03,69.31,87.16,0.8,10,v03 (quoted),0.46
+All of them: the measured-inputs scenario (v03),11.86,39.26,0.92,v03,v03 (quoted),-56.99

@@ -1,0 +1,9 @@
+trial,drug,who,years,age,diabetes,prior_mi,ldl,events,n,endpoint,pct,rate
+IMPROVE-IT,ezetimibe,acute coronary syndrome in the last 10 days,6.0,63.6,27.3,20.7 before the index event,93.8,2742.0,9077.0,"CV death, MI, unstable angina, coronary revascularization after day 30, stroke",30.21,5.03
+FOURIER,evolocumab,"stable: earlier MI, stroke or leg-artery disease",2.17,62.5,36.5,81.3,92.0,1563.0,13780.0,"CV death, MI, stroke, unstable angina, coronary revascularization",11.34,5.23
+ODYSSEY OUTCOMES,alirocumab,acute coronary syndrome 1-12 months earlier,2.8,58.6,29.1,19.5 before the index event,92.0,1052.0,9462.0,"coronary death, MI, ischaemic stroke, unstable angina",11.12,3.97
+CLEAR Outcomes,bempedoic acid,statin-intolerant; 30% without earlier cardiovascular disease,3.38,65.5,46.3,not in Table 1 (51% coronary disease),139.0,927.0,6978.0,"CV death, MI, stroke, coronary revascularization",13.28,3.93
+VESALIUS-CV,evolocumab,no earlier MI or stroke; atherosclerosis or high-risk diabetes,4.6,66.0,58.0,0 (by design),122.0,907.0,6128.0,"coronary death, MI, ischaemic stroke, ischaemia-driven arterial revascularization",14.8,3.22
+REVEAL,anacetrapib,stable vascular disease on atorvastatin,4.1,67.0,37.2,not in Table 1 (88% coronary disease),61.0,1803.0,15224.0,"coronary death, MI, coronary revascularization",11.84,2.89
+ACCELERATE,evacetrapib,high-risk vascular disease; 31% with a recent acute coronary syndrome,2.33,65.0,67.9,60.1,81.1,776.0,6054.0,"CV death, MI, stroke, coronary revascularization, unstable angina",12.82,5.49
+BROADWAY,obicetrapib,"cardiovascular disease (88%) or familial hypercholesterolaemia, on maximum therapy",1.0,65.3,39.8,57 (company slide),98.4,,,"coronary death, MI, stroke, coronary revascularization",5.2,5.2
