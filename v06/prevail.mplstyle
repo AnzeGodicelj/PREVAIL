@@ -1,0 +1,28 @@
+# One chart style for every PREVAIL notebook (read with plt.style.use("prevail.mplstyle")).
+# Two text sizes: 9 pt for titles and axis labels, 8 pt for ticks, legends and notes.
+font.family: Roboto Condensed, DejaVu Sans
+font.size: 8
+axes.titlesize: 9
+axes.titleweight: normal
+axes.titlelocation: left
+axes.titlepad: 8
+axes.labelsize: 9
+xtick.labelsize: 8
+ytick.labelsize: 8
+legend.fontsize: 8
+legend.frameon: False
+figure.figsize: 6.5, 3.7
+figure.dpi: 110
+axes.edgecolor: 000000
+axes.labelcolor: 000000
+axes.linewidth: 0.8
+axes.spines.top: False
+axes.spines.right: False
+axes.grid: True
+axes.axisbelow: True
+grid.color: DDDEDF
+grid.linewidth: 0.6
+lines.linewidth: 1.6
+lines.solid_capstyle: round
+xtick.color: 000000
+ytick.color: 000000

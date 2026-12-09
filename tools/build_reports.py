@@ -18,7 +18,7 @@ from playwright.sync_api import sync_playwright
 
 VDIR = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path("v01").resolve()
 VERSION = VDIR.name
-DATE = "8 December 2026"
+DATE = {"v06": "9 December 2026 (forecast frozen on 8 December 2026)"}.get(VERSION, "8 December 2026")  # v06 was written a day after the freeze
 CHROME = "/usr/bin/google-chrome"
 REPORTS = ([(f.stem, f"Step {f.stem[4:6]}") for f in sorted(VDIR.glob("step[0-9][0-9]_*.ipynb"))]
            + [("PREVAIL_main", "Main report"), ("PREVAIL_appendix", "Appendix"), ("PREVAIL_preview", "Short preview"),
@@ -58,6 +58,7 @@ img{max-width:100%;height:auto;page-break-inside:avoid;}
         border-top:1px solid #DDDEDF;}
 @media print{.footer{display:none;} body{max-width:none;padding:0;} .cover{height:auto;min-height:230mm;}}
 .dataframe{font-size:7.5pt;}
+details{border-left:3px solid #DDDEDF;padding:2px 10px;margin:4px 0 10px;} summary{color:#585858;font-size:9.5pt;}
 """
 
 
@@ -102,6 +103,7 @@ def build(stem, kind):
             f'<div class="footer">PREVAIL · {kind} · version {VERSION} · {DATE}</div></body></html>')
     out_html = VDIR / "reports" / f"{stem}_{VERSION}.html"
     out_html.parent.mkdir(exist_ok=True)
+    html = html.replace("<details>", "<details open>")  # the no-code reports show the answers to the self-checks
     out_html.write_text(html, encoding="utf-8")
     return out_html, kind
 
