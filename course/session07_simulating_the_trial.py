@@ -15,7 +15,7 @@
 # %% [markdown]
 # # Session 7: Simulating the trial: from one world to 200,000
 #
-# **PREVAIL teaching course, session 7 of 8 (2 hours).** Course version 1, 10 December 2026. The numbers come from the
+# **PREVAIL teaching course, session 7 of 8 (2 hours).** Course version 1.1, 10 December 2026. The numbers come from the
 # forecast of version v08 (frozen on 8 December 2026).
 #
 # **What you will be able to do after this session**
@@ -54,7 +54,7 @@ import pandas as pd  # tables
 import matplotlib.pyplot as plt  # charts
 from matplotlib import font_manager  # load the course font
 from scipy import stats  # the Normal curve
-from IPython.display import display  # show tables
+from IPython.display import display, Image, Markdown  # show tables, pictures and formatted text
 for font_file in Path("fonts").glob("*.ttf"):  # every font file in the fonts folder
     font_manager.fontManager.addfont(str(font_file))  # make the font available to the charts
 plt.style.use("prevail.mplstyle")  # the course chart style
@@ -63,6 +63,7 @@ LEDGER = pd.read_csv("data/inputs_ledger_v08.csv", dtype=str)  # the values that
 VALUE = dict(zip(LEDGER.name, LEDGER.value.map(json.loads)))  # a look-up: name of a value -> the value
 ALT = {n: json.loads(a) for n, a in zip(LEDGER.name, LEDGER.alternative)}  # each input's value in the measured-inputs scenario
 CHECK = True  # True: stop if a number quoted in the text changes (for the course author)
+SHOWN = set()  # source screenshots shown so far in this session
 try:  # the sliders need the ipywidgets package
     import ipywidgets as widgets  # sliders and boxes
     HAVE_WIDGETS = True  # sliders can be shown
@@ -110,6 +111,17 @@ for n in [1000, 20000, 200000]:  # three numbers of worlds
     print(f"{n:>7,} worlds: standard error of a 68.9% share = {100 * np.sqrt(0.689 * 0.311 / n):.2f} percentage points")  # precision
 if CHECK:  # course author's check
     assert abs(100 * np.sqrt(0.689 * 0.311 / 200000) - 0.10) < 0.005  # quoted above
+
+# %% [markdown]
+# **Where the 10% no-effect chance comes from.** It is a model judgment about the drug class: of the four earlier CETP inhibitors, torcetrapib (ILLUMINATE) raised events, dalcetrapib (dal-OUTCOMES) and evacetrapib (ACCELERATE) did nothing, and only anacetrapib (REVEAL) reduced events. The company's summary and the four trials' results are below. Where k = 1.0 ± 0.25 comes from is in Session 6 and the list at the end.
+
+# %%
+for shot in ["src_deck_cetp_trials.png", "src_illuminate_abstract.png", "src_dal_abstract.png", "src_accelerate_tab2.png", "src_reveal_abstract.png"]:  # the source screenshots for the numbers above
+    display(Image(filename=f"data/sources/{shot}", width=560))  # the screenshot
+    SHOWN.add(shot)  # remember it, so the source list at the end of the session does not repeat it
+
+# %% [markdown]
+# *Sources, in the order shown.* (1) NewAmsterdam Pharma, investor presentation as of 4 November 2026, slide 15 (earlier CETP inhibitor outcome trials). Company statement; values checked against the trial papers in v03 step 07. (2) Barter PJ et al. Effects of torcetrapib in patients at high risk for coronary events (ILLUMINATE). N Engl J Med 2007;357:2109-22, abstract, page 2109. Peer-reviewed. (3) Schwartz GG et al. Effects of dalcetrapib in patients with a recent acute coronary syndrome (dal-OUTCOMES). N Engl J Med 2012;367:2089-99, abstract, page 2089. Peer-reviewed. (4) Lincoff AM et al. Evacetrapib and cardiovascular outcomes in high-risk vascular disease (ACCELERATE). N Engl J Med 2017;376:1933-42, Table 2, page 1939. Peer-reviewed. (5) REVEAL. N Engl J Med 2017;377:1217-27, abstract, page 1217. Peer-reviewed.
 
 # %% [markdown]
 # **What Part 1 showed.** A world is one draw of every unknown plus one trial result. The forecast is the share of
@@ -411,3 +423,68 @@ if CHECK:  # course author's check
 # **What Session 7 showed.** The forecast draws 200,000 worlds, builds each world's true HRs, adds the trial's noise and
 # applies the stop rule. You reproduced 68.9% and 87.2% exactly. The gap between power (84.2%) and the forecast comes
 # from uncertainty about the effect, and k is the input that moves the answer most.
+
+# %% [markdown]
+# ## Sources of the PREVAIL numbers in this session
+#
+# **What this is.** Every PREVAIL input this session uses, in order: its value, the kind of statement it is, its source,
+# and the screenshot of that source. A screenshot already shown earlier in the session is not repeated. Where there is
+# no screenshot, the reason is given: the number is a calculation, a setting or a model choice, or its source is a call
+# transcript, meeting notes or a press release that is not held as a document in this project. Broker notes are cited by
+# date and never shown. The full list for the whole forecast is in the forecast's assumptions report (version v08).
+
+# %%
+SOURCES = pd.read_csv("data/sources_v08.csv").fillna("").set_index("input")  # every PREVAIL input: what, value, kind, source, screenshots
+CITE = pd.read_csv("data/screenshot_citations.csv").set_index("file").citation  # the full citation of each screenshot
+SOURCES_USED = [  # the PREVAIL inputs this session uses, in order of first use
+    "n_worlds",
+    "seed",
+    "p_no_benefit",
+    "k",
+    "k_addon_trials",
+    "mace3_gap",
+    "mace3_hr_floor",
+    "d4_interim",
+    "d4_final",
+    "d3_interim",
+    "z4_interim_bar",
+    "z3_interim_bar",
+    "z_final_bar",
+    "corr_mace4_mace3",
+    "baseline_ldl_mgdl",
+    "mgdl_per_mmol",
+    "ldl_fall_pct_by_half_year",
+    "ldl_fall_pct_by_half_year_bw_fade",
+    "lipid_worth",
+    "rr_by_type",
+    "mix_year1",
+    "mix_later",
+    "half_year_period",
+    "no_benefit_half_years",
+    "share_interim_by_half_year",
+    "share_final_by_half_year",
+    "p_stop_interim",
+    "p_win_by_full_analysis",
+    "hr_needed",
+    "observed_hr4_if_stopped_pct",
+    "one_at_a_time_stop_pct",
+    "toy_seed",
+]  # end of the list
+listed = []  # screenshots shown in this list
+for name in SOURCES_USED:  # one input at a time
+    row = SOURCES.loc[name]  # its row
+    display(Markdown(f"**{row.what}** (`{name}`): {row.value}  \n*Kind:* {row.kind}. *Source:* {row.source}."))  # what it is, its value and its source
+    for shot in [s for s in row.screenshots.split(";") if s]:  # each screenshot of this source
+        if shot in SHOWN:  # shown earlier in the session
+            display(Markdown(f"*Screenshot shown above:* {CITE[shot]}"))  # point back to it
+            continue  # next screenshot
+        display(Markdown(f"*Screenshot.* {CITE[shot]}"))  # its citation
+        display(Image(filename=f"data/sources/{shot}", width=560))  # the screenshot
+        SHOWN.add(shot)  # remember it
+        listed.append(shot)  # count it
+    if row.no_screenshot:  # no screenshot for this input, or for part of it
+        display(Markdown(f"*No screenshot{' for this part' if row.screenshots else ''}:* {row.no_screenshot}."))  # say why
+wanted = {s for n in SOURCES_USED for s in SOURCES.loc[n].screenshots.split(";") if s}  # every screenshot these inputs have
+print(f"{len(SOURCES_USED)} PREVAIL inputs listed; {len(wanted)} source screenshots, all shown in this session ({len(listed)} here, {len(wanted) - len(listed)} earlier)")  # the count
+if CHECK:  # course author's check
+    assert wanted <= SHOWN and all(Path("data/sources", s).exists() for s in wanted)  # every screenshot exists and was shown

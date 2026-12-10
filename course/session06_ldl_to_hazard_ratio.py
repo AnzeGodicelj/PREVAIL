@@ -15,7 +15,7 @@
 # %% [markdown]
 # # Session 6: From LDL-C to a hazard ratio
 #
-# **PREVAIL teaching course, session 6 of 8 (2 hours).** Course version 1, 10 December 2026. The numbers come from the
+# **PREVAIL teaching course, session 6 of 8 (2 hours).** Course version 1.1, 10 December 2026. The numbers come from the
 # forecast of version v08 (frozen on 8 December 2026).
 #
 # **What you will be able to do after this session**
@@ -51,7 +51,7 @@ import pandas as pd  # tables
 import matplotlib.pyplot as plt  # charts
 from matplotlib import font_manager  # load the course font
 from scipy import stats  # the Normal curve
-from IPython.display import display, Image  # show tables and pictures
+from IPython.display import display, Image, Markdown  # show tables, pictures and formatted text
 for font_file in Path("fonts").glob("*.ttf"):  # every font file in the fonts folder
     font_manager.fontManager.addfont(str(font_file))  # make the font available to the charts
 plt.style.use("prevail.mplstyle")  # the course chart style
@@ -59,6 +59,7 @@ PLUM, TEAL, GOLD, GREY, INK, NOTE = "#442142", "#3F8373", "#B4A87D", "#C9C9C9", 
 LEDGER = pd.read_csv("data/inputs_ledger_v08.csv", dtype=str)  # the values that the forecast (version v08) saved
 VALUE = dict(zip(LEDGER.name, LEDGER.value.map(json.loads)))  # a look-up: name of a value -> the value
 CHECK = True  # True: stop if a number quoted in the text changes (for the course author)
+SHOWN = set()  # source screenshots shown so far in this session
 try:  # the sliders need the ipywidgets package
     import ipywidgets as widgets  # sliders and boxes
     HAVE_WIDGETS = True  # sliders can be shown
@@ -101,8 +102,9 @@ fall_mmol = fall_mgdl / MGDL  # the fall in mmol/L
 print(f"{LDL0} mg/dL x {FALL}% = {fall_mgdl:.1f} mg/dL = {fall_mmol:.3f} mmol/L")  # 37.6 mg/dL = 0.972 mmol/L
 if CHECK:  # course author's check
     assert abs(fall_mgdl - 37.6) < 0.05 and abs(fall_mmol - 0.97) < 0.005 and abs(fall_mmol - VALUE["ldl_fall_mmol"]) < 1e-3  # quoted above
-for name in ["src_deck_prevail_baseline", "src_deck_ldl_35_40", "src_broadway_tab2"]:  # the three sources
-    display(Image(filename=f"data/sources/{name}.png", width=560))  # each screenshot
+for shot in ["src_deck_prevail_baseline.png", "src_deck_ldl_35_40.png", "src_broadway_tab2.png"]:  # the three sources
+    display(Image(filename=f"data/sources/{shot}", width=560))  # the screenshot
+    SHOWN.add(shot)  # remember it, so the source list at the end of the session does not repeat it
 
 # %% [markdown]
 # *Sources, in the order shown.* (1) NewAmsterdam Pharma, investor presentation as of 4 November 2026, slide 25
@@ -131,6 +133,7 @@ for name in ["src_deck_prevail_baseline", "src_deck_ldl_35_40", "src_broadway_ta
 
 # %%
 display(Image(filename="data/sources/src_ctt2010_abstract.png", width=600))  # CTT 2010 abstract
+SHOWN.add("src_ctt2010_abstract.png")  # remember it for the source list at the end
 for delta in [0.5, 0.97, 1.0, 2.0]:  # some LDL-C falls in mmol/L
     print(f"Fall {delta} mmol/L: 0.78 ** {delta} = {0.78 ** delta:.3f}  (ln HR = {delta * np.log(0.78):+.3f})")  # the rule
 if CHECK:  # course author's check
@@ -165,6 +168,7 @@ if CHECK:  # course author's check
 # %%
 display(Image(filename="data/sources/src_ctt2010_webfig1_by_year.png", width=600))  # CTT by year
 display(Image(filename="data/sources/src_invday_slide89_landmark.png", width=600))  # BROADWAY landmark at 6 months
+SHOWN.update(["src_ctt2010_webfig1_by_year.png", "src_invday_slide89_landmark.png"])  # remember both for the source list at the end
 print(f"Toy: exp(0.3 ln 0.94 + 0.7 ln 0.88) = {np.exp(0.3 * np.log(0.94) + 0.7 * np.log(0.88)):.3f}")  # 0.898
 if CHECK:  # course author's check
     assert abs(np.exp(0.3 * np.log(0.94) + 0.7 * np.log(0.88)) - 0.898) < 0.0005  # quoted above
@@ -177,6 +181,17 @@ if CHECK:  # course author's check
 # **The build, in code.** The next cell rebuilds the forecast's true interim HR from the ledger, half-year by half-year.
 # Look at the table before the total.
 
+# %% [markdown]
+# **Where the event types and the mix come from.** The kinds of MACE-4 event follow the company's current definition (slide 87). The shares of each kind are a model choice; BROADWAY's MACE components (slide 21) are the check.
+
+# %%
+for shot in ["src_invday_slide87_endpoints.png", "src_deck_broadway_components.png"]:  # the source screenshots for the numbers above
+    display(Image(filename=f"data/sources/{shot}", width=560))  # the screenshot
+    SHOWN.add(shot)  # remember it, so the source list at the end of the session does not repeat it
+
+# %% [markdown]
+# *Sources, in the order shown.* (1) NewAmsterdam Pharma, Investor Day, 5 August 2026, slide 87 (change of the MACE-3 and MACE-4 definitions). Company statement. (2) NewAmsterdam Pharma, investor presentation as of 4 November 2026, slide 21 (BROADWAY MACE components). Company statement; exploratory endpoint.
+
 # %%
 TYPES = VALUE["event_types"]  # the five kinds of MACE-4 event
 RR = pd.DataFrame(VALUE["rr_by_type"], index=TYPES)  # rate ratio per mmol/L by kind of event and period (ledger)
@@ -187,7 +202,7 @@ SHARE_INT = np.array(VALUE["share_interim_by_half_year"])  # share of the interi
 column = {"year 1": "rr_year1", "year 2": "rr_year2", "year 3 on": "rr_year3on"}  # rate-ratio column for each period
 
 
-def interim_log_hr(fall_pct=36.5, k=1.0, worth=1.0, no_benefit_half_years=1):  # true interim MACE-4 ln(HR), built as in the forecast
+def interim_log_hr(fall_pct=36.5, k=1.0, worth=1.0, no_benefit_half_years=len(VALUE["no_benefit_half_years"])):  # true interim MACE-4 ln(HR), built as in the forecast
     mmol = LDL0 * fall_pct / 100 / MGDL  # the LDL-C fall in mmol/L
     rows = []  # one row per half-year
     for h, period in enumerate(PERIOD):  # h = 0 is months 0-6
@@ -282,6 +297,17 @@ print(f"REVEAL (non-HDL-C): k = {VALUE['k_reveal_nonhdl']:.2f}; BROADWAY: k = {V
 if CHECK:  # course author's check
     assert abs(pooled - VALUE["k_pooled_three_ways"]["classic"][0]) < 0.001 and abs(np.log(0.88) / np.log(0.80) - 0.57) < 0.005  # 0.591 and 0.57
 
+# %% [markdown]
+# **Where each trial's numbers come from.** The CTT interpretation that the benefit per mmol/L is the same for any drug that lowers LDL-C, then each add-on trial's LDL-C difference and hazard ratio, REVEAL's result, and BROADWAY's MACE result.
+
+# %%
+for shot in ["src_ctt2010_interpretation.png", "src_improveit_ldl.png", "src_fourier_ldl.png", "src_odyssey_ldl.png", "src_odyssey_tab2.png", "src_clear_abstract.png", "src_vesalius_abstract.png", "src_vesalius_ldl.png", "src_reveal_fig2.png", "src_broadway_mace.png"]:  # the source screenshots for the numbers above
+    display(Image(filename=f"data/sources/{shot}", width=560))  # the screenshot
+    SHOWN.add(shot)  # remember it, so the source list at the end of the session does not repeat it
+
+# %% [markdown]
+# *Sources, in the order shown.* (1) CTT Collaboration. Lancet 2010;376:1670-81, Summary (Interpretation), page 1670. Peer-reviewed. (2) Cannon CP et al. Ezetimibe added to statin therapy after acute coronary syndromes (IMPROVE-IT). N Engl J Med 2015;372:2387-97, abstract, page 2387. Peer-reviewed. Evidence for the alternative value. (3) FOURIER. N Engl J Med 2017;376:1713-22, abstract, page 1713. Peer-reviewed. Evidence for the alternative value. (4) Schwartz GG et al. Alirocumab and cardiovascular outcomes after acute coronary syndrome (ODYSSEY OUTCOMES). N Engl J Med 2018;379:2097-107, Results, page 2102 (LDL-C). Peer-reviewed. Evidence for the alternative value. (5) ODYSSEY OUTCOMES. N Engl J Med 2018;379:2097-107, Table 2, page 2103 (hazard ratio). Peer-reviewed. Evidence for the alternative value. (6) Nissen SE et al. Bempedoic acid and cardiovascular outcomes in statin-intolerant patients (CLEAR Outcomes). N Engl J Med 2023;388:1353-64, abstract, page 1353. Peer-reviewed. (7) Bohula EA et al. Evolocumab in patients without a previous myocardial infarction or stroke (VESALIUS-CV). N Engl J Med 2026;394:117-28, abstract, page 117. Peer-reviewed. (8) VESALIUS-CV. N Engl J Med 2026;394:117-28, Results (Lipid Data), page 120 (median baseline LDL-C). Peer-reviewed. (9) HPS3/TIMI55-REVEAL Collaborative Group. Effects of anacetrapib in patients with atherosclerotic vascular disease (REVEAL). N Engl J Med 2017;377:1217-27, Figure 2, page 1224. Peer-reviewed. Evidence for the alternative value. (10) BROADWAY. N Engl J Med 2025;393:51-62, Results, page 59 (MACE, exploratory). Peer-reviewed.
+
 # %%
 fig, ax = plt.subplots(figsize=(6.5, 3.4))  # one chart
 rows_plot = list(K[["trial", "k", "low", "high"]].itertuples(index=False)) + [("Pooled, five trials", pooled, pooled - 1.96 * pooled_se, pooled + 1.96 * pooled_se), ("REVEAL (CETP)", VALUE["k_reveal_nonhdl"], np.nan, np.nan)]  # rows of the chart
@@ -321,6 +347,17 @@ plt.show()  # draw it
 #
 # **MACE-3.** The forecast sets the MACE-3 HR 0.01 to 0.07 below the MACE-4 HR (a working rule; six trials showed gaps
 # of 0.00 to 0.06). Session 7 draws it at random in each world.
+
+# %% [markdown]
+# **Where the lipid worth comes from.** The base case's worth of 1.0 is a model judgment. The company's own explanation of BROADWAY's result and the genetic study of CETP variants (which follow apoB, not LDL-C) are below.
+
+# %%
+for shot in ["src_deck_explaining_21pct.png", "src_ference2017_fig4.png"]:  # the source screenshots for the numbers above
+    display(Image(filename=f"data/sources/{shot}", width=560))  # the screenshot
+    SHOWN.add(shot)  # remember it, so the source list at the end of the session does not repeat it
+
+# %% [markdown]
+# *Sources, in the order shown.* (1) NewAmsterdam Pharma, investor presentation as of 4 November 2026, slide 23 ("Explaining BROADWAY's observed 21% MACE reduction"). Company statement; hypothetical calculation. (2) Ference BA et al. Association of genetic variants related to CETP inhibitors and statins with lipoprotein levels and cardiovascular risk. JAMA 2017;318:947-56, Figure 4, page 954. Peer-reviewed. Evidence for the alternative value.
 
 # %%
 NEEDED = VALUE["hr_needed"]["mace4_interim"]  # observed MACE-4 HR needed at the interim: 0.862
@@ -416,3 +453,59 @@ check("Your turn 2", my_answer_2, float(np.exp(interim_log_hr(fall_pct=34.7)[0])
 # rule, a six-month delay, benefit that grows by year and the timing of the interim's events. The decisive input is k:
 # the base case assumes 1.0; five add-on trials give 0.59, which moves the true HR to 0.877, above the 0.862 the trial
 # must observe.
+
+# %% [markdown]
+# ## Sources of the PREVAIL numbers in this session
+#
+# **What this is.** Every PREVAIL input this session uses, in order: its value, the kind of statement it is, its source,
+# and the screenshot of that source. A screenshot already shown earlier in the session is not repeated. Where there is
+# no screenshot, the reason is given: the number is a calculation, a setting or a model choice, or its source is a call
+# transcript, meeting notes or a press release that is not held as a document in this project. Broker notes are cited by
+# date and never shown. The full list for the whole forecast is in the forecast's assumptions report (version v08).
+
+# %%
+SOURCES = pd.read_csv("data/sources_v08.csv").fillna("").set_index("input")  # every PREVAIL input: what, value, kind, source, screenshots
+CITE = pd.read_csv("data/screenshot_citations.csv").set_index("file").citation  # the full citation of each screenshot
+SOURCES_USED = [  # the PREVAIL inputs this session uses, in order of first use
+    "baseline_ldl_mgdl",
+    "ldl_fall_pct_by_half_year",
+    "ldl_fall_pct_by_half_year_bw_fade",
+    "mgdl_per_mmol",
+    "ldl_fall_mmol",
+    "rr_by_type",
+    "no_benefit_half_years",
+    "event_types",
+    "mix_year1",
+    "mix_later",
+    "half_year_period",
+    "share_interim_by_half_year",
+    "hr4_interim_at_k1",
+    "k",
+    "k_addon_trials",
+    "k_pooled_three_ways",
+    "k_reveal_nonhdl",
+    "k_broadway_implied",
+    "lipid_worth",
+    "mace3_gap",
+    "hr_needed",
+    "d4_interim",
+    "z4_interim_bar",
+]  # end of the list
+listed = []  # screenshots shown in this list
+for name in SOURCES_USED:  # one input at a time
+    row = SOURCES.loc[name]  # its row
+    display(Markdown(f"**{row.what}** (`{name}`): {row.value}  \n*Kind:* {row.kind}. *Source:* {row.source}."))  # what it is, its value and its source
+    for shot in [s for s in row.screenshots.split(";") if s]:  # each screenshot of this source
+        if shot in SHOWN:  # shown earlier in the session
+            display(Markdown(f"*Screenshot shown above:* {CITE[shot]}"))  # point back to it
+            continue  # next screenshot
+        display(Markdown(f"*Screenshot.* {CITE[shot]}"))  # its citation
+        display(Image(filename=f"data/sources/{shot}", width=560))  # the screenshot
+        SHOWN.add(shot)  # remember it
+        listed.append(shot)  # count it
+    if row.no_screenshot:  # no screenshot for this input, or for part of it
+        display(Markdown(f"*No screenshot{' for this part' if row.screenshots else ''}:* {row.no_screenshot}."))  # say why
+wanted = {s for n in SOURCES_USED for s in SOURCES.loc[n].screenshots.split(";") if s}  # every screenshot these inputs have
+print(f"{len(SOURCES_USED)} PREVAIL inputs listed; {len(wanted)} source screenshots, all shown in this session ({len(listed)} here, {len(wanted) - len(listed)} earlier)")  # the count
+if CHECK:  # course author's check
+    assert wanted <= SHOWN and all(Path("data/sources", s).exists() for s in wanted)  # every screenshot exists and was shown

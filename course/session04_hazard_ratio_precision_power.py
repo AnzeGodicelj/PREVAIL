@@ -15,7 +15,7 @@
 # %% [markdown]
 # # Session 4: Hazard ratio, precision and power
 #
-# **PREVAIL teaching course, session 4 of 8 (2 hours).** Course version 1, 10 December 2026. The numbers come from the
+# **PREVAIL teaching course, session 4 of 8 (2 hours).** Course version 1.1, 10 December 2026. The numbers come from the
 # forecast of version v08 (frozen on 8 December 2026).
 #
 # **What you will be able to do after this session**
@@ -51,7 +51,7 @@ import pandas as pd  # tables
 import matplotlib.pyplot as plt  # charts
 from matplotlib import font_manager  # load the course font
 from scipy import stats, optimize  # the Normal curve; finding the best value of a function
-from IPython.display import display  # show tables
+from IPython.display import display, Image, Markdown  # show tables, pictures and formatted text
 for font_file in Path("fonts").glob("*.ttf"):  # every font file in the fonts folder
     font_manager.fontManager.addfont(str(font_file))  # make the font available to the charts
 plt.style.use("prevail.mplstyle")  # the course chart style
@@ -59,6 +59,7 @@ PLUM, TEAL, GOLD, GREY, INK, NOTE = "#442142", "#3F8373", "#B4A87D", "#C9C9C9", 
 LEDGER = pd.read_csv("data/inputs_ledger_v08.csv", dtype=str)  # the values that the forecast (version v08) saved
 VALUE = dict(zip(LEDGER.name, LEDGER.value.map(json.loads)))  # a look-up: name of a value -> the value
 CHECK = True  # True: stop if a number quoted in the text changes (for the course author)
+SHOWN = set()  # source screenshots shown so far in this session
 try:  # the sliders need the ipywidgets package
     import ipywidgets as widgets  # sliders and boxes
     HAVE_WIDGETS = True  # sliders can be shown
@@ -234,7 +235,6 @@ if CHECK:  # course author's check
     assert abs(np.exp(np.log(0.8) + 1.96 * 2 / np.sqrt(300)) - 1.003) < 0.0005 and abs(stats.norm.cdf(-np.log(0.85) * np.sqrt(D4F) / 2 - BAR_F) - 0.886) < 0.0005  # the two exercise answers
     assert abs(se_1200 - 0.0577) < 0.0001 and abs(ci_1200[0] - 0.714) < 0.0005 and abs(ci_1200[1] - 0.896) < 0.0005  # quoted above
 
-
 # %%
 def show_interval(observed_hr=0.80, events=1200):  # chart: the 95% interval for an observed HR and an event count
     se = 2 / np.sqrt(events)  # standard error of ln(HR)
@@ -315,7 +315,6 @@ if CHECK:  # course author's check
     assert abs(hr_needed - 0.862) < 0.0005 and abs(expected_z - 3.865) < 0.0005 and abs(power - 0.901) < 0.0005  # quoted above
     assert abs(hr_needed - VALUE["hr_needed"]["mace4_interim"]) < 0.0001  # the same as the forecast's step 10
 
-
 # %%
 def show_power(true_hr=0.80, events=1200, bar=2.576):  # chart: the spread of Z for a true HR, and the share above the bar
     ez = -np.log(true_hr) * np.sqrt(events) / 2  # expected Z
@@ -395,7 +394,6 @@ print(f"z for 80% = {Z80:.3f}; the final test has 80% power at a true HR of {HR_
 if CHECK:  # course author's check
     assert abs(HR_80_FINAL - 0.866) < 0.0005 and round(events_for_power(0.80, BAR_F)) == 636 and round(events_for_power(0.80, BAR_I)) == 938 and round(events_for_power(0.92, BAR_F)) == 4552  # quoted in the text and the forecast's step 12
 
-
 # %%
 def show_events_needed(target_power=0.80):  # chart: events needed against the true HR
     hr = np.linspace(0.70, 0.95, 100)  # true HRs
@@ -456,3 +454,43 @@ if HAVE_WIDGETS:  # the slider way
 # **What Session 4 showed.** The HR comes from the same risk sets as the log-rank test. Its precision is set by the
 # number of events: SE ≈ 2 / √D. Expected Z = −ln(true HR) × √D / 2, and power = Φ(expected Z − bar). PREVAIL's 1,200
 # events need an observed HR below 0.862, and give 90% power to MACE-4 alone if the true HR is 0.80.
+
+# %% [markdown]
+# ## Sources of the PREVAIL numbers in this session
+#
+# **What this is.** Every PREVAIL input this session uses, in order: its value, the kind of statement it is, its source,
+# and the screenshot of that source. A screenshot already shown earlier in the session is not repeated. Where there is
+# no screenshot, the reason is given: the number is a calculation, a setting or a model choice, or its source is a call
+# transcript, meeting notes or a press release that is not held as a document in this project. Broker notes are cited by
+# date and never shown. The full list for the whole forecast is in the forecast's assumptions report (version v08).
+
+# %%
+SOURCES = pd.read_csv("data/sources_v08.csv").fillna("").set_index("input")  # every PREVAIL input: what, value, kind, source, screenshots
+CITE = pd.read_csv("data/screenshot_citations.csv").set_index("file").citation  # the full citation of each screenshot
+SOURCES_USED = [  # the PREVAIL inputs this session uses, in order of first use
+    "lambda1_per_py",
+    "d4_interim",
+    "d4_final",
+    "z4_interim_bar",
+    "z_final_bar",
+    "hr_needed",
+    "toy_seed",
+]  # end of the list
+listed = []  # screenshots shown in this list
+for name in SOURCES_USED:  # one input at a time
+    row = SOURCES.loc[name]  # its row
+    display(Markdown(f"**{row.what}** (`{name}`): {row.value}  \n*Kind:* {row.kind}. *Source:* {row.source}."))  # what it is, its value and its source
+    for shot in [s for s in row.screenshots.split(";") if s]:  # each screenshot of this source
+        if shot in SHOWN:  # shown earlier in the session
+            display(Markdown(f"*Screenshot shown above:* {CITE[shot]}"))  # point back to it
+            continue  # next screenshot
+        display(Markdown(f"*Screenshot.* {CITE[shot]}"))  # its citation
+        display(Image(filename=f"data/sources/{shot}", width=560))  # the screenshot
+        SHOWN.add(shot)  # remember it
+        listed.append(shot)  # count it
+    if row.no_screenshot:  # no screenshot for this input, or for part of it
+        display(Markdown(f"*No screenshot{' for this part' if row.screenshots else ''}:* {row.no_screenshot}."))  # say why
+wanted = {s for n in SOURCES_USED for s in SOURCES.loc[n].screenshots.split(";") if s}  # every screenshot these inputs have
+print(f"{len(SOURCES_USED)} PREVAIL inputs listed; {len(wanted)} source screenshots, all shown in this session ({len(listed)} here, {len(wanted) - len(listed)} earlier)")  # the count
+if CHECK:  # course author's check
+    assert wanted <= SHOWN and all(Path("data/sources", s).exists() for s in wanted)  # every screenshot exists and was shown

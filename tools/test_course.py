@@ -3,7 +3,8 @@ worked answer and check that it is marked correct, and exercise every slider con
 
 Usage: python tools/test_course.py course [--no-widgets]
 --no-widgets hides ipywidgets from every session, to test the plain-Python way of using the controls.
-Also checks that every code line has a comment and that the excluded name appears nowhere.
+Also checks that every code line has a comment, that the excluded name appears nowhere, and that every PREVAIL input
+a session reads from the ledger is in that session's list of sources (each with its screenshot or the reason for none).
 """
 import io
 import tokenize
@@ -78,6 +79,8 @@ print(f"WIDGETS found={_found} calls={_calls} errors={len(_errors)}")
 for _e in _errors:
     print("WIDGET ERROR", _e)
 '''
+import pandas as _pd
+SOURCE_INPUTS = set(_pd.read_csv(cdir / "data" / "sources_v08.csv").input)  # every PREVAIL input with a source entry
 total_problems = 0
 for path in sorted(cdir.glob("session[0-9][0-9]_*.py")):
     num = path.name[7:9]
@@ -109,6 +112,8 @@ for path in sorted(cdir.glob("session[0-9][0-9]_*.py")):
                 for l in o.get("text", "").splitlines():
                     if l.startswith("Your turn"):
                         verdicts.append(l)
+                    if "PREVAIL inputs listed" in l:
+                        widget_line += "sources: " + l.split(";")[1].strip() + " | "
                     if l.startswith("WIDGET"):
                         widget_line += l + " | "
             if o.get("output_type") == "error":
@@ -116,7 +121,11 @@ for path in sorted(cdir.glob("session[0-9][0-9]_*.py")):
     answered = [v for v in verdicts if "no answer yet" not in v]
     wrong = [v for v in answered if not v.endswith("correct.")]
     n_ex = len(SOLUTIONS.get(num, {}))
-    static = [f"no comment: {b}" for b in uncommented(src)] + (["the excluded name appears"] if re.search("gugg" + "enheim", src, re.I) else [])
+    used_list = re.search(r"SOURCES_USED = \[(.*?)\]  # end of the list", src, re.S)  # the session's list of PREVAIL inputs
+    listed_inputs = set(re.findall(r'"([a-z0-9_]+)"', used_list.group(1))) if used_list else set()  # names in that list
+    read_inputs = set(re.findall(r"(?:VALUE|ALT)\[[\"']([a-z0-9_]+)[\"']\]", src)) & SOURCE_INPUTS  # PREVAIL inputs the session reads
+    unlisted = sorted(read_inputs - listed_inputs)  # read but without a source entry
+    static = [f"no comment: {b}" for b in uncommented(src)] + [f"input without its source in the session's list: {n}" for n in unlisted] + ([] if used_list else ["no list of sources"]) + (["the excluded name appears"] if re.search("gugg" + "enheim", src, re.I) else [])
     errors += static
     problems = len(errors) + len(wrong) + (len(answered) != n_ex) + (0 if NO_WIDGETS else ("errors=0" not in widget_line))
     total_problems += problems

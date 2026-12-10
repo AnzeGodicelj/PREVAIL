@@ -15,7 +15,7 @@
 # %% [markdown]
 # # Session 2: Time, events, censoring and dropout
 #
-# **PREVAIL teaching course, session 2 of 8 (2 hours).** Course version 1, 10 December 2026. The numbers come from the
+# **PREVAIL teaching course, session 2 of 8 (2 hours).** Course version 1.1, 10 December 2026. The numbers come from the
 # forecast of version v08 (frozen on 8 December 2026).
 #
 # **What you will be able to do after this session**
@@ -49,7 +49,7 @@ import numpy as np  # arithmetic on whole lists of numbers at once
 import pandas as pd  # tables
 import matplotlib.pyplot as plt  # charts
 from matplotlib import font_manager  # load the course font
-from IPython.display import display, Image  # show tables and pictures
+from IPython.display import display, Image, Markdown  # show tables, pictures and formatted text
 for font_file in Path("fonts").glob("*.ttf"):  # every font file in the fonts folder
     font_manager.fontManager.addfont(str(font_file))  # make the font available to the charts
 plt.style.use("prevail.mplstyle")  # the course chart style
@@ -57,6 +57,7 @@ PLUM, TEAL, GOLD, GREY, INK, NOTE = "#442142", "#3F8373", "#B4A87D", "#C9C9C9", 
 LEDGER = pd.read_csv("data/inputs_ledger_v08.csv", dtype=str)  # the values that the forecast (version v08) saved
 VALUE = dict(zip(LEDGER.name, LEDGER.value.map(json.loads)))  # a look-up: name of a value -> the value
 CHECK = True  # True: stop if a number quoted in the text changes (for the course author)
+SHOWN = set()  # source screenshots shown so far in this session
 try:  # the sliders need the ipywidgets package
     import ipywidgets as widgets  # sliders and boxes
     HAVE_WIDGETS = True  # sliders can be shown
@@ -110,7 +111,6 @@ display(PEOPLE)  # show the records
 first_join, last_join = pd.Timestamp("2022-03-15"), pd.Timestamp("2024-04-15")  # first and last enrolment months (mid-month)
 cut = pd.Timestamp("2026-11-01")  # an example analysis date
 print(f"On {cut:%d %b %Y}: early joiner followed {(cut - first_join).days / 365.25:.1f} years; late joiner {(cut - last_join).days / 365.25:.1f} years")  # the two clocks
-
 
 # %%
 def draw_timeline(people, month_line=None, ax=None):  # one horizontal line per patient; a dashed line at month_line
@@ -244,6 +244,16 @@ for t in [1, 3]:  # one and three years
 if CHECK:  # course author's check
     assert abs(1 - np.exp(-lam) - 0.0440) < 0.0001 and abs(1 - np.exp(-3 * lam) - 0.126) < 0.0005  # 4.40% and 12.6%
 
+# %% [markdown]
+# **Where the 4.5 comes from.** It is read off a company chart of blinded data (both arms together), below; the next slide uses the same 4.5% event rate.
+
+# %%
+for shot in ["src_deck_blinded_rate.png", "src_invday_slide96_dropin.png"]:  # the source screenshots for the numbers above
+    display(Image(filename=f"data/sources/{shot}", width=560))  # the screenshot
+    SHOWN.add(shot)  # remember it, so the source list at the end of the session does not repeat it
+
+# %% [markdown]
+# *Sources, in the order shown.* (1) NewAmsterdam Pharma, investor presentation as of 4 November 2026, slide 26 (BROADWAY and PREVAIL year-1 MACE-4 rates, blinded). Company statement; values read off a chart. (2) NewAmsterdam Pharma, Investor Day, 5 August 2026, slide 96 (event rates across trials; drop-in illustrated as 1% and a 4.5% event rate). Company statement.
 
 # %%
 def show_event_share(rate_per_100py=4.5, years=5.0):  # chart: share with an event against time, for one constant rate
@@ -429,10 +439,9 @@ if CHECK:  # course author's check
 # the company's topline slide gives 11.1% for obicetrapib.
 
 # %%
-for name in ["fourier", "odyssey", "improveit", "clear", "clear_plan", "vesalius", "reveal", "accelerate", "broadway"]:  # each screenshot
-    display(Image(filename=f"data/sources/src_{name}_dropout.png", width=520))  # the paper's own words
-display(Image(filename="data/sources/src_fourier_tab2.png", width=560))  # FOURIER Table 2: deaths
-display(Image(filename="data/sources/src_broadway_topline_disposition.png", width=560))  # BROADWAY disposition by arm (company)
+for shot in [f"src_{name}_dropout.png" for name in ["fourier", "odyssey", "improveit", "clear", "clear_plan", "vesalius", "reveal", "accelerate", "broadway"]] + ["src_fourier_tab2.png", "src_broadway_topline_disposition.png", "src_invday_slide97_dropouts.png"]:  # the papers' own words, then two tables and the company's statement
+    display(Image(filename=f"data/sources/{shot}", width=560))  # the screenshot
+    SHOWN.add(shot)  # remember it, so the source list at the end of the session does not repeat it
 
 # %% [markdown]
 # *Sources, in the order shown.* (1) FOURIER. N Engl J Med 2017;376:1713-22, Results, page 1715. (2) ODYSSEY OUTCOMES.
@@ -442,13 +451,15 @@ display(Image(filename="data/sources/src_broadway_topline_disposition.png", widt
 # (7) REVEAL. N Engl J Med 2017;377:1217-27, Results, page 1221. (8) ACCELERATE. N Engl J Med 2017;376:1933-42,
 # Results, page 1936. (9) BROADWAY. N Engl J Med 2025;393:51-62, Results, page 54. All peer-reviewed. (10) FOURIER,
 # Table 2, page 1718. (11) NewAmsterdam Pharma, BROADWAY topline results, 10 December 2024, slide 6. Company statement.
+# (12) NewAmsterdam Pharma, Investor Day, 5 August 2026, slide 97 (PREVAIL drop-in and dropouts "in the low single digit
+# percentages"). Company statement.
 #
 # **What it shows.**
 #
 # - **Leaving the trial:** in the large trials, withdrawal of consent plus loss to follow-up is about 0.1% to 0.4% a
 #   year. Deaths from other causes add about 0.6% a year (FOURIER). So about 1% a year in total. **PREVAIL's 2% is on
 #   the high (cautious) side.** BROADWAY lost 3.6% of patients this way in its single year; the company says PREVAIL's
-#   dropouts are "in the low single digit percentages" (Investor Day, 5 August 2026; not shown here).
+#   dropouts are "in the low single digit percentages" (Investor Day, 5 August 2026, slide 97, shown above).
 # - **Stopping the drug:** 3% to 9% a year (rough), and more in the first year: BROADWAY 11.5% in year 1. The pills
 #   most like obicetrapib (bempedoic acid, ezetimibe, evacetrapib) are at the high end, 7% to 9% a year.
 #
@@ -456,13 +467,24 @@ display(Image(filename="data/sources/src_broadway_topline_disposition.png", widt
 # as the forecast's step 01): patients join evenly from March 2022 to April 2024, 4.5 events per 100 patient-years in
 # year 1 and 3.6 after, and a yearly leaving rate. It finds the day when 1,200 events are expected.
 
+# %% [markdown]
+# **Where the timing inputs come from.** The company's timeline shows PREVAIL starting in 2022 and finishing enrolment in 2024; the exact months used (March 2022 to April 2024) are from a company press release of 7 May 2026, which is not held as a document here. Slide 95 shows the blinded event rate trending lower after year 1, which is why the model uses a lower rate later (3.0, 3.6 or 4.2 per 100 patient-years: a model choice).
+
 # %%
-ENROL = pd.date_range("2022-03-01", "2024-04-01", freq="MS") + pd.Timedelta(days=14)  # 26 mid-month enrolment dates
+for shot in ["src_invday_slide136_timeline.png", "src_invday_slide95_cvot_rates.png"]:  # the source screenshots for the numbers above
+    display(Image(filename=f"data/sources/{shot}", width=560))  # the screenshot
+    SHOWN.add(shot)  # remember it, so the source list at the end of the session does not repeat it
+
+# %% [markdown]
+# *Sources, in the order shown.* (1) NewAmsterdam Pharma, Investor Day, 5 August 2026, slide 136 (pipeline timeline: PREVAIL initiation 2022, enrolment complete 2024, interim late 2026). Company statement; dates read off a chart. (2) NewAmsterdam Pharma, Investor Day, 5 August 2026, slide 95 (PREVAIL blinded rates and baseline: age, LDL-C, diabetes, earlier MI, against other trials). Company statement.
+
+# %%
+ENROL = pd.date_range(VALUE["enrolment_months"][0] + "-01", VALUE["enrolment_months"][1] + "-01", freq="MS") + pd.Timedelta(days=14)  # 26 mid-month enrolment dates, March 2022 to April 2024
 DAYS = pd.date_range("2022-03-01", "2028-12-31", freq="D")  # every calendar day
 T = np.clip((DAYS.values[:, None] - ENROL.values[None, :]) / np.timedelta64(1, "D") / 365.25, 0, None)  # years followed: rows = days, columns = enrolment months
 
 
-def date_of_events(target=1200, leave_per_year=0.02, rate_year1=0.045, rate_later=0.036):  # day on which `target` events are expected
+def date_of_events(target=VALUE["d4_interim"], leave_per_year=VALUE["other_exit_per_py"], rate_year1=VALUE["lambda1_per_py"], rate_later=VALUE["lambda2_per_py"][1]):  # day on which `target` events are expected (defaults: 1,200 events, 2%, 4.5 and 3.6 per 100 patient-years)
     a1, a2 = rate_year1 + leave_per_year, rate_later + leave_per_year  # total rate of ending follow-up, year 1 and later
     year1 = rate_year1 / a1 * (1 - np.exp(-a1 * np.minimum(T, 1)))  # chance of a first event in year 1, allowing for leaving
     later = np.exp(-a1) * rate_later / a2 * (1 - np.exp(-a2 * np.clip(T - 1, 0, None)))  # chance of a first event after year 1
@@ -486,7 +508,7 @@ print(f"1% instead of 2% a year brings the date forward by {(D_2PCT - D_1PCT).da
 # **Predict first.** At 5% a year over 3.5 years, is the average share on the drug above or below 91%?
 
 # %%
-def show_dilution(stop_per_year_pct=5.0, fall_on_treatment_pct=40.0, years=3.5):  # chart: share on the drug and the diluted LDL-C fall
+def show_dilution(stop_per_year_pct=5.0, fall_on_treatment_pct=40.0, years=3.5, forecast_fall=VALUE["ldl_fall_pct_by_half_year"][0]):  # chart: share on the drug and the diluted LDL-C fall
     p = stop_per_year_pct / 100  # yearly share that stops
     h = -np.log(1 - p) if p > 0 else 1e-12  # the matching constant rate
     t = np.linspace(0, years, 200)  # times
@@ -495,7 +517,7 @@ def show_dilution(stop_per_year_pct=5.0, fall_on_treatment_pct=40.0, years=3.5):
     fig, ax = plt.subplots(figsize=(6.5, 2.8))  # one chart
     ax.plot(t, 100 * on_drug, color=TEAL, lw=1.8)  # share on the drug
     ax.axhline(100 * average, color=TEAL, ls=":", lw=1.0)  # its average
-    needed = 100 * 36.5 / fall_on_treatment_pct  # the share the forecast's 36.5% needs
+    needed = 100 * forecast_fall / fall_on_treatment_pct  # the share the forecast's 36.5% needs
     ax.axhline(needed, color=GOLD, lw=1.6)  # that share
     above = average * 100 >= needed  # is the average above the needed share?
     ax.text(0.05, needed + (-0.8 if above else 0.8), f"needed for 36.5%: {needed:.1f}%", fontsize=8, va="top" if above else "bottom")  # label on the side away from the average
@@ -568,3 +590,44 @@ check("Your turn 3", my_answer_3, ((1 - np.exp(np.log(0.92) * 3.5)) / (-np.log(0
 # it. Censoring is handled by keeping patients in the risk set for exactly as long as they were followed. Leaving the
 # trial moves PREVAIL's calendar; stopping the drug dilutes its effect, and the forecast's 36.5% assumes less of that
 # than similar pill trials saw.
+
+# %% [markdown]
+# ## Sources of the PREVAIL numbers in this session
+#
+# **What this is.** Every PREVAIL input this session uses, in order: its value, the kind of statement it is, its source,
+# and the screenshot of that source. A screenshot already shown earlier in the session is not repeated. Where there is
+# no screenshot, the reason is given: the number is a calculation, a setting or a model choice, or its source is a call
+# transcript, meeting notes or a press release that is not held as a document in this project. Broker notes are cited by
+# date and never shown. The full list for the whole forecast is in the forecast's assumptions report (version v08).
+
+# %%
+SOURCES = pd.read_csv("data/sources_v08.csv").fillna("").set_index("input")  # every PREVAIL input: what, value, kind, source, screenshots
+CITE = pd.read_csv("data/screenshot_citations.csv").set_index("file").citation  # the full citation of each screenshot
+SOURCES_USED = [  # the PREVAIL inputs this session uses, in order of first use
+    "lambda1_per_py",
+    "lambda2_per_py",
+    "other_exit_per_py",
+    "enrolment_months",
+    "n_patients",
+    "d4_interim",
+    "ldl_fall_pct_by_half_year",
+    "toy_seed",
+]  # end of the list
+listed = []  # screenshots shown in this list
+for name in SOURCES_USED:  # one input at a time
+    row = SOURCES.loc[name]  # its row
+    display(Markdown(f"**{row.what}** (`{name}`): {row.value}  \n*Kind:* {row.kind}. *Source:* {row.source}."))  # what it is, its value and its source
+    for shot in [s for s in row.screenshots.split(";") if s]:  # each screenshot of this source
+        if shot in SHOWN:  # shown earlier in the session
+            display(Markdown(f"*Screenshot shown above:* {CITE[shot]}"))  # point back to it
+            continue  # next screenshot
+        display(Markdown(f"*Screenshot.* {CITE[shot]}"))  # its citation
+        display(Image(filename=f"data/sources/{shot}", width=560))  # the screenshot
+        SHOWN.add(shot)  # remember it
+        listed.append(shot)  # count it
+    if row.no_screenshot:  # no screenshot for this input, or for part of it
+        display(Markdown(f"*No screenshot{' for this part' if row.screenshots else ''}:* {row.no_screenshot}."))  # say why
+wanted = {s for n in SOURCES_USED for s in SOURCES.loc[n].screenshots.split(";") if s}  # every screenshot these inputs have
+print(f"{len(SOURCES_USED)} PREVAIL inputs listed; {len(wanted)} source screenshots, all shown in this session ({len(listed)} here, {len(wanted) - len(listed)} earlier)")  # the count
+if CHECK:  # course author's check
+    assert wanted <= SHOWN and all(Path("data/sources", s).exists() for s in wanted)  # every screenshot exists and was shown

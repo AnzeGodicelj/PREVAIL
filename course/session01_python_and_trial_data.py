@@ -15,7 +15,7 @@
 # %% [markdown]
 # # Session 1: Python from zero, and PREVAIL as a table of patients
 #
-# **PREVAIL teaching course, session 1 of 8 (2 hours).** Course version 1, 10 December 2026. The numbers come from the
+# **PREVAIL teaching course, session 1 of 8 (2 hours).** Course version 1.1, 10 December 2026. The numbers come from the
 # forecast of version v08 (frozen on 8 December 2026).
 #
 # **What you will be able to do after this session**
@@ -68,7 +68,7 @@ import numpy as np  # arithmetic on whole lists of numbers at once
 import pandas as pd  # tables
 import matplotlib.pyplot as plt  # charts
 from matplotlib import font_manager  # load the course font
-from IPython.display import display  # show a table neatly
+from IPython.display import display, Image, Markdown  # show tables, pictures and formatted text
 for font_file in Path("fonts").glob("*.ttf"):  # every font file in the fonts folder
     font_manager.fontManager.addfont(str(font_file))  # make the font available to the charts
 plt.style.use("prevail.mplstyle")  # the course chart style
@@ -76,6 +76,7 @@ PLUM, TEAL, GOLD, GREY, INK, NOTE = "#442142", "#3F8373", "#B4A87D", "#C9C9C9", 
 LEDGER = pd.read_csv("data/inputs_ledger_v08.csv", dtype=str)  # the values that the forecast (version v08) saved
 VALUE = dict(zip(LEDGER.name, LEDGER.value.map(json.loads)))  # a look-up: name of a value -> the value
 CHECK = True  # True: stop if a number quoted in the text changes (for the course author); you can leave it as it is
+SHOWN = set()  # source screenshots shown so far in this session
 try:  # the sliders need the ipywidgets package
     import ipywidgets as widgets  # sliders and boxes
     HAVE_WIDGETS = True  # sliders can be shown
@@ -158,6 +159,17 @@ print(f"0.78 ** 0.5 = {0.78 ** 0.5:.4f}")  # the square root of 0.78
 print(f"round(2 / 3, 2) = {round(2 / 3, 2)}")  # round to 2 decimal places
 if CHECK:  # course author's check: stop if a number quoted above changes
     assert 9541 // 2 == 4770 and round(100 * share_with_event, 1) == 12.6  # 4,770 and 12.6%
+
+# %% [markdown]
+# **Where these PREVAIL numbers come from.** The 9,541 patients are on the company's slide below. The company's event numbers (about 950 at the start, more later) and its statement that the interim and final will have more events are on the next two slides. The 1,200 and 1,530 events used in the forecast come from a call transcript, which is not held as a document here; the list at the end of this session says so.
+
+# %%
+for shot in ["src_deck_prevail_baseline.png", "src_invday_slide88_events.png", "src_invday_slide98_design.png"]:  # the source screenshots for the numbers above
+    display(Image(filename=f"data/sources/{shot}", width=560))  # the screenshot
+    SHOWN.add(shot)  # remember it, so the source list at the end of the session does not repeat it
+
+# %% [markdown]
+# *Sources, in the order shown.* (1) NewAmsterdam Pharma, investor presentation as of 4 November 2026, slide 25 (PREVAIL design, patient count, baseline lipids). Company statement. (2) NewAmsterdam Pharma, Investor Day, 5 August 2026, slide 88 (event numbers, follow-up, extension to end 2027). Company statement. (3) NewAmsterdam Pharma, Investor Day, 5 August 2026, slide 98 ('increased number of events at interim and end of study'). Company statement.
 
 # %% [markdown]
 # ### Your turn 1
@@ -343,7 +355,6 @@ heads = u < 0.5  # a number below 0.5 counts as heads: chance 0.5
 print(np.round(u, 2))  # the 10 numbers
 print("Heads:", heads.sum(), "of 10; share", heads.mean())  # rarely exactly 5
 
-
 # %%
 def show_running_share(n_flips=2000, seed=7, chance=0.5):  # chart: the share of heads after each flip
     gen = np.random.default_rng(seed)  # a generator with this seed
@@ -396,7 +407,7 @@ on_drug = trial_rng.random((n_repeats, n_patients)) < 0.5  # a table of True/Fal
 n_drug = on_drug.sum(axis=1)  # patients on obicetrapib in each repeat (add across each row)
 print("First five repeats:", n_drug[:5])  # look at a few single repeats before summarizing
 print(f"Spread (SD) of the number on obicetrapib: {n_drug.std():.1f}; by hand {np.sqrt(n_patients / 4):.1f}")  # about 48.8
-diabetes = trial_rng.random(n_patients) < 0.49  # one set of patients: True = has diabetes, chance 0.49
+diabetes = trial_rng.random(n_patients) < VALUE["prevail_baseline_company"]["diabetes_pct"] / 100  # one set of patients: True = has diabetes, chance 0.49 (company)
 diff_points = [100 * (diabetes[row].mean() - diabetes[~row].mean()) for row in on_drug[:500]]  # % with diabetes, obicetrapib minus placebo, in 500 randomizations
 print(f"Diabetes share, obicetrapib minus placebo: SD {np.std(diff_points):.2f} percentage points over 500 randomizations")  # about 1 point
 if CHECK:  # course author's check
@@ -410,6 +421,17 @@ ax.set_xlabel("Patients on obicetrapib in one randomization")  # x axis
 ax.set_ylabel("Number of repeats")  # y axis
 ax.set_title("Coin-flip randomization of 9,541 patients: the arm size is usually within 100 of 4,770")  # takeaway
 plt.show()  # draw it
+
+# %% [markdown]
+# **Where the 49% comes from.** The company's Investor Day slide 95 gives PREVAIL's baseline: age 65, LDL-C 103 mg/dL, 49% with diabetes, 50% with an earlier MI.
+
+# %%
+for shot in ["src_invday_slide95_cvot_rates.png"]:  # the source screenshots for the numbers above
+    display(Image(filename=f"data/sources/{shot}", width=560))  # the screenshot
+    SHOWN.add(shot)  # remember it, so the source list at the end of the session does not repeat it
+
+# %% [markdown]
+# *Source.* (1) NewAmsterdam Pharma, Investor Day, 5 August 2026, slide 95 (PREVAIL blinded rates and baseline: age, LDL-C, diabetes, earlier MI, against other trials). Company statement.
 
 # %% [markdown]
 # **What it shows.** The arm sizes are close to equal, and so is everything else about the patients: the share with
@@ -474,6 +496,17 @@ if CHECK:  # course author's check
     assert VALUE["n_patients"] == 9541 and VALUE["d4_interim"] == 1200 and VALUE["d4_final"] == 1530  # the facts quoted in this session
 
 # %% [markdown]
+# **Where the kinds of MACE-4 event come from.** The company changed the endpoint definitions during the trial; this slide shows the current MACE-3 and MACE-4.
+
+# %%
+for shot in ["src_invday_slide87_endpoints.png"]:  # the source screenshots for the numbers above
+    display(Image(filename=f"data/sources/{shot}", width=560))  # the screenshot
+    SHOWN.add(shot)  # remember it, so the source list at the end of the session does not repeat it
+
+# %% [markdown]
+# *Source.* (1) NewAmsterdam Pharma, Investor Day, 5 August 2026, slide 87 (change of the MACE-3 and MACE-4 definitions). Company statement.
+
+# %% [markdown]
 # ### Check yourself
 #
 # 1. What does `months[1]` give for `months = [1, 2, 3, 4]`?
@@ -505,3 +538,44 @@ if CHECK:  # course author's check
 # **What Session 1 showed.** Python stores values under names, repeats work with loops and functions, and counts with
 # True/False. A probability is a long-run share. Randomization makes the arms alike, so a difference in events is
 # either the drug or chance.
+
+# %% [markdown]
+# ## Sources of the PREVAIL numbers in this session
+#
+# **What this is.** Every PREVAIL input this session uses, in order: its value, the kind of statement it is, its source,
+# and the screenshot of that source. A screenshot already shown earlier in the session is not repeated. Where there is
+# no screenshot, the reason is given: the number is a calculation, a setting or a model choice, or its source is a call
+# transcript, meeting notes or a press release that is not held as a document in this project. Broker notes are cited by
+# date and never shown. The full list for the whole forecast is in the forecast's assumptions report (version v08).
+
+# %%
+SOURCES = pd.read_csv("data/sources_v08.csv").fillna("").set_index("input")  # every PREVAIL input: what, value, kind, source, screenshots
+CITE = pd.read_csv("data/screenshot_citations.csv").set_index("file").citation  # the full citation of each screenshot
+SOURCES_USED = [  # the PREVAIL inputs this session uses, in order of first use
+    "n_patients",
+    "d4_interim",
+    "d4_final",
+    "lambda1_per_py",
+    "prevail_baseline_company",
+    "d3_interim",
+    "baseline_ldl_mgdl",
+    "event_types",
+]  # end of the list
+listed = []  # screenshots shown in this list
+for name in SOURCES_USED:  # one input at a time
+    row = SOURCES.loc[name]  # its row
+    display(Markdown(f"**{row.what}** (`{name}`): {row.value}  \n*Kind:* {row.kind}. *Source:* {row.source}."))  # what it is, its value and its source
+    for shot in [s for s in row.screenshots.split(";") if s]:  # each screenshot of this source
+        if shot in SHOWN:  # shown earlier in the session
+            display(Markdown(f"*Screenshot shown above:* {CITE[shot]}"))  # point back to it
+            continue  # next screenshot
+        display(Markdown(f"*Screenshot.* {CITE[shot]}"))  # its citation
+        display(Image(filename=f"data/sources/{shot}", width=560))  # the screenshot
+        SHOWN.add(shot)  # remember it
+        listed.append(shot)  # count it
+    if row.no_screenshot:  # no screenshot for this input, or for part of it
+        display(Markdown(f"*No screenshot{' for this part' if row.screenshots else ''}:* {row.no_screenshot}."))  # say why
+wanted = {s for n in SOURCES_USED for s in SOURCES.loc[n].screenshots.split(";") if s}  # every screenshot these inputs have
+print(f"{len(SOURCES_USED)} PREVAIL inputs listed; {len(wanted)} source screenshots, all shown in this session ({len(listed)} here, {len(wanted) - len(listed)} earlier)")  # the count
+if CHECK:  # course author's check
+    assert wanted <= SHOWN and all(Path("data/sources", s).exists() for s in wanted)  # every screenshot exists and was shown

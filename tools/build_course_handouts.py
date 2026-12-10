@@ -18,7 +18,7 @@ OUT = CDIR / "handouts"
 OUT.mkdir(exist_ok=True)
 CHROME = "/usr/bin/google-chrome"
 DATE = "10 December 2026"
-LABEL = "PREVAIL teaching course · version 1"
+LABEL = "PREVAIL teaching course · version 1.1"
 
 
 def font_face():

@@ -1,6 +1,6 @@
 # PREVAIL teaching course: from patient records to a forecast
 
-**Eight 2-hour sessions (about 16 hours). Course version 1, 10 December 2026.** The numbers come from the PREVAIL
+**Eight 2-hour sessions (about 16 hours). Course version 1.1, 10 December 2026.** The numbers come from the PREVAIL
 forecast of version v08 (frozen on 8 December 2026, before any PREVAIL outcome data were public).
 
 The course assumes no statistics and almost no Python. You run each session in a notebook, cell by cell. Every
@@ -61,6 +61,13 @@ session prints to `run_log/`.
 
 - Every forecast input is read from `data/inputs_ledger_v08.csv`, the forecast's own table of inputs. Nothing is
   typed twice.
+- **Every session ends with "Sources of the PREVAIL numbers in this session":** each PREVAIL input the session uses,
+  with its value, the kind of statement it is (measured, company statement, model judgment, calculation), its source,
+  and the screenshot of that source. The most important ones are also shown where they are first used. Where no
+  screenshot exists, the list says why: the number is a calculation, a setting or a model choice, or its source is a
+  call transcript, meeting notes or a press release that is not held as a document (this applies to the 1,200 and
+  1,530 event counts, the two interim bars, and the exact enrolment months). The source table is
+  `data/sources_v08.csv`; the citation of each screenshot is in `data/screenshot_citations.csv`.
 - Trial facts quoted in the sessions come from the trial papers; the screenshots are in `data/sources/` and are shown
   in the sessions with their full citations (journal, year, page).
 - Some inputs are company statements or model judgments, not measurements. Session 8 and the forecast's assumptions
@@ -76,6 +83,7 @@ session prints to `run_log/`.
 | `data/inputs_ledger_v08.csv` | the forecast's inputs and results (version v08) |
 | `data/table_assumption_register_v08.csv` | the forecast's 32 assumptions with their sources (Session 8) |
 | `data/sources/` | screenshots of the trial papers and company slides used in the sessions |
+| `data/sources_v08.csv`, `data/screenshot_citations.csv` | every PREVAIL input with its source and screenshots; the citation of each screenshot |
 | `prevail.mplstyle`, `fonts/` | the chart style and its font |
 | `requirements.txt` | the Python packages the course needs |
 | `run_all_sessions.py` | runs and checks all eight sessions |
