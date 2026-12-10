@@ -1,0 +1,8 @@
+# Python 3.10 or later. Install with: pip install -r requirements.txt
+# ipykernel runs the notebooks in an editor (VS Code, Positron or JupyterLab); ipywidgets draws the sliders.
+numpy>=2.0
+pandas>=2.0
+scipy>=1.11
+matplotlib>=3.8
+ipykernel>=6.0
+ipywidgets>=8.0

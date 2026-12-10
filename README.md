@@ -19,6 +19,10 @@ notebooks (jupytext `.py` and executed `.ipynb`), the no-code reports (HTML and 
 | v07 | 8 Dec 2026 | 68.9% | 87.2% | [`v07/`](v07/) (same numbers; one base case with every other case as a rated alternative scenario; events for 80% power at the interim and the final; trial-population step; assumption register and report) |
 | v08 | 8 Dec 2026 | 68.9% | 87.2% | [`v08/`](v08/) (same numbers; the assumptions document now shows each assumption's source, screenshot and citation) |
 
+## Teaching course
+
+[`course/`](course/) teaches the forecast from scratch in eight 2-hour sessions (notebooks with sliders, exercises that mark themselves, and handouts). Start with [`course/START_HERE.md`](course/START_HERE.md). The course reads its numbers from the v08 ledger and changes no forecast number.
+
 Files at the top level (`PREVAIL_all_in_one.*`, `PREVAIL_simple.ipynb`, `build_data.py`, the CSV files and
 `20261203_PREVAIL_notebook.zip`) are earlier work from before the current brief. They are kept for the record and are
 not inputs to v01-v08.
